@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<!-- image strategy: picture+webp -->
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#142016" id="theme-color-meta">
+  <title>Services &amp; Capabilities — Kromatik Digital Atelier</title>
+  <meta name="description"
+    content="Explore Kromatik's core disciplines: Brand Identity & Design Systems, Digital Engineering & WebGL, Experience Design, and Rapid Innovation Sprints.">
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/vendor/gsap.min.js"></script>
+  <script src="assets/js/vendor/ScrollTrigger.min.js"></script>
+  <script src="assets/js/vendor/lenis.min.js"></script>
+</head>
+
+<body class="theme-dark">
+  <div class="fx-bg-layer" id="fxBgLayer" aria-hidden="true"></div>
+  <div class="scroll-progress-line" id="scrollProgressLine"></div>
+  <!-- Custom Cursor Follower -->
+  <div class="cux-layer" id="cux-layer" aria-hidden="true">
+    <div class="cux-dot" id="cux-dot"></div>
+    <div class="cux-ring" id="cux-ring">
+      <span class="cux-label" id="cux-label"></span>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       1. Header Navigation
+       ============================================================ -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo hd-brand" aria-label="Kromatik home">
+        <span class="hd-mark" aria-hidden="true"></span>
+        <span>Kromatik<span class="dot">.</span></span>
+      </a>
+
+      <nav class="nav-links" id="hdNav" aria-label="Main Navigation">
+        <span class="hd-pill" id="hdPill" aria-hidden="true"></span>
+        <a href="about.html"><span class="rl"><span>About</span><span aria-hidden="true">About</span></span></a>
+        <a href="services.html" class="active" aria-current="page"><span class="rl"><span>Services</span><span aria-hidden="true">Services</span></span></a>
+        <a href="works.html"><span class="rl"><span>Works</span><span aria-hidden="true">Works</span></span></a>
+        <a href="index.html#accolades" data-sec="accolades"><span class="rl"><span>Awards</span><span aria-hidden="true">Awards</span></span></a>
+        <a href="journal.html"><span class="rl"><span>Journal</span><span aria-hidden="true">Journal</span></span></a>
+        <a href="contact.html"><span class="rl"><span>Contact</span><span aria-hidden="true">Contact</span></span></a>
+      </nav>
+
+      <div class="hd-right">
+        <a href="contact.html" class="header-cta-btn">
+          <span class="rl"><span>LET'S TALK</span><span aria-hidden="true">LET'S TALK</span></span>
+          <i class="hd-arrow"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17" /></svg></i>
+        </a>
+        <button class="hd-menu" id="hdMenu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menuOverlay">
+          <svg class="hd-ring" viewBox="0 0 50 50" aria-hidden="true">
+            <circle id="hdRing" cx="25" cy="25" r="24" />
+          </svg>
+          <span class="ln l1"></span><span class="ln l2"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="menu-overlay" id="menuOverlay" data-lenis-prevent role="dialog" aria-modal="true" aria-label="Site menu">
+    <div class="container mo-inner">
+      <nav class="mo-list" aria-label="Full menu">
+        <a href="index.html"><span class="mo-n">01</span><span class="mo-mask"><span class="mo-in">Home</span></span></a>
+        <a href="about.html"><span class="mo-n">02</span><span class="mo-mask"><span class="mo-in">About Studio</span></span></a>
+        <a href="services.html"><span class="mo-n">03</span><span class="mo-mask"><span class="mo-in">Services</span></span></a>
+        <a href="works.html"><span class="mo-n">04</span><span class="mo-mask"><span class="mo-in">Selected Works</span></span></a>
+        <a href="case-study.html"><span class="mo-n">05</span><span class="mo-mask"><span class="mo-in">Case Studies</span></span></a>
+        <a href="ui-kit.html"><span class="mo-n">★</span><span class="mo-mask"><span class="mo-in">UI Kit</span></span></a>
+        <a href="journal.html"><span class="mo-n">06</span><span class="mo-mask"><span class="mo-in">Journal</span></span></a>
+        <a href="contact.html"><span class="mo-n">07</span><span class="mo-mask"><span class="mo-in">Contact</span></span></a>
+      </nav>
+      <div class="mo-meta">
+        <div class="mo-fade mo-lbl">AUDIO ATMOSPHERE</div>
+        <button class="mo-fade mo-sound-btn is-muted" id="menuSoundToggle" type="button" aria-label="Toggle Sound">
+          <span id="menuSoundIcon">🔈</span>
+          <span id="menuSoundLabel">SOUND: OFF</span>
+          <span class="mo-sound-switch"><span class="mo-sound-knob"></span></span>
+        </button>
+        <div class="mo-fade mo-lbl">GET IN TOUCH</div>
+        <a class="mo-fade mo-mail" href="mailto:hello@kromatik.studio">hello@kromatik.studio</a>
+        <div class="mo-fade mo-lbl">ELSEWHERE</div>
+        <div class="mo-fade mo-soc"><a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a><a href="https://dribbble.com" target="_blank" rel="noopener">Dribbble</a><a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a></div>
+        <div class="mo-fade mo-lbl">Z&Uuml;RICH &middot; TOKYO &middot; NEW YORK</div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- ============================================================
+         SERVICES HERO
+         ============================================================ -->
+    <section class="page-hero-section" data-bgcolor="#142016" data-textcolor="#FFFFFF">
+      <div class="container">
+        <div class="pill-kicker on-dark">CAPABILITIES &amp; SCOPE</div>
+        <h1 class="page-hero-h1">END-TO-END CREATIVE<br>&amp; <em>TECHNICAL</em> EXCELLENCE</h1>
+        <p class="page-hero-lead">
+          We structure multidisciplinary squads across strategy, kinetic branding, WebGL creative engineering, and design systems—delivering unified flagship experiences from blueprint to deployment.
+        </p>
+
+        <div class="hero-cta-group">
+          <a href="#brand" class="hero-cta-secondary">01 / BRAND IDENTITY</a>
+          <a href="#engineering" class="hero-cta-secondary">02 / ENGINEERING</a>
+          <a href="#design" class="hero-cta-secondary">03 / EXPERIENCE DESIGN</a>
+          <a href="index.html#planner" class="hero-cta-primary">ESTIMATE YOUR SCOPE ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         DETAILED DISCIPLINES MATRIX
+         ============================================================ -->
+    <section class="services-detail-section" data-bgcolor="#F6F4ED" data-textcolor="#141714">
+      <div class="container">
+        <!-- 01 -->
+        <div class="service-detail-block" id="brand">
+          <div class="service-detail-left">
+            <span class="pill-kicker on-cream">01 // DISCIPLINE</span>
+            <h2 class="service-detail-h2">Brand Identity &amp; Kinetic Systems</h2>
+            <p class="service-detail-desc">
+              Strategic positioning, expressive variable typography, motion guidelines, and living design tokens that articulate your point of view across web, mobile, and physical touchpoints.
+            </p>
+            <div class="service-meta-row">
+              <div><span>TYPICAL TIMELINE</span><strong>6 – 8 Weeks</strong></div>
+              <div><span>INVESTMENT TIER</span><strong>$35k – $65k</strong></div>
+            </div>
+            <a href="contact.html?service=brand" class="service-book-btn">COMMISSION BRAND IDENTITY ↗</a>
+          </div>
+          <div class="service-detail-right">
+            <div class="deliverables-card">
+              <div class="deliverables-title">KEY DELIVERABLES</div>
+              <ul class="deliverables-list">
+                <li><strong>Visual Narrative &amp; Art Direction:</strong> Moodboards, photographic direction, and chromatic mood scales.</li>
+                <li><strong>Bespoke Wordmark &amp; Typography:</strong> Kinetic display hierarchies paired with crisp UI type scales.</li>
+                <li><strong>Motion Identity Spec:</strong> Signature cubic-bezier physics, transitions, and sound motifs.</li>
+                <li><strong>Multi-Theme Design Tokens:</strong> Figma Variables &amp; CSS/Tailwind tokens for seamless dev handoff.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- 02 -->
+        <div class="service-detail-block" id="engineering">
+          <div class="service-detail-left">
+            <span class="pill-kicker on-cream">02 // DISCIPLINE</span>
+            <h2 class="service-detail-h2">Digital Engineering &amp; WebGL</h2>
+            <p class="service-detail-desc">
+              Performance-obsessed web architectures, custom GLSL shaders, interactive 3D configurators, headless commerce, and zero-latency applications engineered for global jury acclaim.
+            </p>
+            <div class="service-meta-row">
+              <div><span>TYPICAL TIMELINE</span><strong>8 – 12 Weeks</strong></div>
+              <div><span>INVESTMENT TIER</span><strong>$55k – $120k+</strong></div>
+            </div>
+            <a href="contact.html?service=engineering" class="service-book-btn">COMMISSION ENGINEERING ↗</a>
+          </div>
+          <div class="service-detail-right">
+            <div class="deliverables-card">
+              <div class="deliverables-title">KEY DELIVERABLES</div>
+              <ul class="deliverables-list">
+                <li><strong>Creative Frontend Stack:</strong> Semantic HTML5/GSAP/Lenis or Next.js App Router + TypeScript builds.</li>
+                <li><strong>Real-Time 3D &amp; GLSL Shaders:</strong> Custom Three.js / WebGL scenes optimized at strict 60fps.</li>
+                <li><strong>Procedural Web Audio Engine:</strong> Lightweight synthesizer SFX without bloated audio downloads.</li>
+                <li><strong>Core Web Vitals Lock:</strong> Sub-second edge caching, WebP media pipelines, and WCAG AA contrast.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- 03 -->
+        <div class="service-detail-block" id="design">
+          <div class="service-detail-left">
+            <span class="pill-kicker on-cream">03 // DISCIPLINE</span>
+            <h2 class="service-detail-h2">Experience Design &amp; Product UI</h2>
+            <p class="service-detail-desc">
+              Conversion-driven digital product architectures, enterprise design systems, interactive case study narratives, and tactile micro-interactions built for lasting retention.
+            </p>
+            <div class="service-meta-row">
+              <div><span>TYPICAL TIMELINE</span><strong>6 – 10 Weeks</strong></div>
+              <div><span>INVESTMENT TIER</span><strong>$45k – $95k</strong></div>
+            </div>
+            <a href="contact.html?service=design" class="service-book-btn">COMMISSION EXPERIENCE DESIGN ↗</a>
+          </div>
+          <div class="service-detail-right">
+            <div class="deliverables-card">
+              <div class="deliverables-title">KEY DELIVERABLES</div>
+              <ul class="deliverables-list">
+                <li><strong>UX Flows &amp; Conversion Journeys:</strong> Information architecture, interactive prototypes, and user testing.</li>
+                <li><strong>Modular Component Libraries:</strong> Scalable Figma Auto Layout 5.0+ kits with light/dark parity.</li>
+                <li><strong>Tactile Micro-Interactions:</strong> Context-aware magnetic cursors, hover states, and tactile cards.</li>
+                <li><strong>Interactive Estimators &amp; Tools:</strong> Custom calculators, configurators, and editorial archives.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         ENGAGEMENT MODELS COMPARISON
+         ============================================================ -->
+    <section class="engagement-models-section" data-bgcolor="#1B2B1E" data-textcolor="#FFFFFF">
+      <div class="container">
+        <div class="works-header">
+          <div>
+            <div class="pill-kicker on-dark">PARTNERSHIP TIERS</div>
+            <h2 class="works-h2">ENGAGEMENT MODELS</h2>
+          </div>
+        </div>
+
+        <div class="engagement-grid">
+          <div class="engagement-card">
+            <span class="work-num-pill">MODEL 01 // FIXED SCOPE</span>
+            <h3 class="engagement-title">Flagship Studio Commission</h3>
+            <p class="engagement-desc">Ideal for product launches, rebrands, or venture unveils requiring dedicated discovery, design, WebGL/GSAP build, and QA deployment.</p>
+            <div class="engagement-price">$55k — $120k+</div>
+            <a href="contact.html?service=engineering" class="hero-cta-primary" style="width: 100%; justify-content: center;">INITIATE FLAGSHIP ↗</a>
+          </div>
+
+          <div class="engagement-card featured-dark">
+            <span class="work-num-pill" style="color: var(--yellow-accent);">MODEL 02 // ACCELERATED</span>
+            <h3 class="engagement-title">2-Week Precision Design Sprint</h3>
+            <p class="engagement-desc">A focused high-velocity sprint to establish visual direction, hero interactive prototype, motion tokens, and stakeholder pitch deck.</p>
+            <div class="engagement-price">$18k Flat Sprint</div>
+            <a href="contact.html?service=design" class="hero-cta-primary" style="width: 100%; justify-content: center;">BOOK 2-WEEK SPRINT ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer" id="contact" data-bgcolor="#0E1610" data-textcolor="#FFFFFF">
+      <div class="container ft-inner">
+        <div class="footer-cta-box ft-cta">
+          <div class="pill-kicker on-dark">START A CONVERSATION</div>
+          <h2 class="footer-cta-h2 ft-title">
+            <span class="ft-line"><span class="ft-line-in">LET'S BUILD SOMETHING</span></span>
+            <span class="ft-line"><span class="ft-line-in">UNFORGETTABLE <em>TOGETHER</em></span></span>
+          </h2>
+          <div class="ft-btnwrap">
+            <a href="mailto:hello@kromatik.studio" class="footer-email-btn" data-cur="EMAIL">
+              <svg viewBox="0 0 24 24">
+                <path d="M7 17L17 7M17 7H7M17 7V17" />
+              </svg>
+              <span>hello@kromatik.studio</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="ft-grid">
+          <div class="ft-col">
+            <div class="ft-h">STUDIO</div>
+            <a href="about.html">About</a>
+            <a href="index.html#process">Process</a>
+            <a href="index.html#atelier">Atelier</a>
+            <a href="contact.html">Contact</a>
+          </div>
+          <div class="ft-col">
+            <div class="ft-h">WORK</div>
+            <a href="services.html">Services</a>
+            <a href="works.html">Selected Works</a>
+            <a href="case-study.html">Case Studies</a>
+            <a href="index.html#accolades">Awards</a>
+            <a href="journal.html">Journal</a>
+            <a href="ui-kit.html">UI Kit &amp; Tokens</a>
+          </div>
+          <div class="ft-col">
+            <div class="ft-h">SOCIAL</div>
+            <a href="https://instagram.com" target="_blank" rel="noopener">Instagram &#8599;</a>
+            <a href="https://dribbble.com" target="_blank" rel="noopener">Dribbble &#8599;</a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn &#8599;</a>
+            <a href="https://behance.net" target="_blank" rel="noopener">Behance &#8599;</a>
+          </div>
+          <div class="ft-col">
+            <div class="ft-h">OFFICES</div><span>Z&uuml;rich</span><span>Tokyo</span><span>New York</span>
+          </div>
+        </div>
+
+        <div class="ft-wordmark" id="ftWordmark" aria-label="Kromatik">
+          <span class="ft-char-wrap"><span class="ft-char">K</span></span>
+          <span class="ft-char-wrap"><span class="ft-char">R</span></span>
+          <span class="ft-char-wrap"><span class="ft-char">O</span></span>
+          <span class="ft-char-wrap"><span class="ft-char">M</span></span>
+          <span class="ft-char-wrap"><span class="ft-char">A</span></span>
+          <span class="ft-char-wrap"><span class="ft-char">T</span></span>
+          <span class="ft-char-wrap"><span class="ft-char">I</span></span>
+          <span class="ft-char-wrap"><span class="ft-char">K</span></span>
+        </div>
+
+        <div class="footer-bottom-strip">
+          <div class="brand-logo brand-logo-compact">Kromatik<span class="dot">.</span></div>
+          <div>&copy; 2026 Kromatik Studio. All rights reserved.</div>
+          <button class="ft-top" id="ftTop" type="button">BACK TO TOP &#8593;</button>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script src="assets/js/main.js"></script>
+</body>
+
+</html>

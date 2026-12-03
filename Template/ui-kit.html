@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<!-- image strategy: picture+webp -->
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#142016" id="theme-color-meta">
+  <title>UI Kit &amp; Design System — Kromatik Digital Atelier</title>
+  <meta name="description"
+    content="Complete interactive Design System, color tokens, fluid typography scale, navigation, widgets, form states, buttons, badges, and all modular cards for Kromatik.">
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/vendor/gsap.min.js"></script>
+  <script src="assets/js/vendor/ScrollTrigger.min.js"></script>
+  <script src="assets/js/vendor/lenis.min.js"></script>
+</head>
+
+<body class="theme-dark">
+  <div class="fx-bg-layer" id="fxBgLayer" aria-hidden="true"></div>
+  <div class="scroll-progress-line" id="scrollProgressLine"></div>
+  <!-- Custom Cursor Follower -->
+  <div class="cux-layer" id="cux-layer" aria-hidden="true">
+    <div class="cux-dot" id="cux-dot"></div>
+    <div class="cux-ring" id="cux-ring">
+      <span class="cux-label" id="cux-label"></span>
+    </div>
+  </div>
+
+  <!-- Copy Notification Toast -->
+  <div class="uikit-toast" id="uikitToast" role="status" aria-live="polite">Copied token</div>
+
+  <!-- ============================================================
+       1. Header Navigation
+       ============================================================ -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo hd-brand" aria-label="Kromatik home">
+        <span class="hd-mark" aria-hidden="true"></span>
+        <span>Kromatik<span class="dot">.</span></span>
+      </a>
+
+      <nav class="nav-links" id="hdNav" aria-label="Main Navigation">
+        <span class="hd-pill" id="hdPill" aria-hidden="true"></span>
+        <a href="about.html"><span class="rl"><span>About</span><span aria-hidden="true">About</span></span></a>
+        <a href="services.html"><span class="rl"><span>Services</span><span aria-hidden="true">Services</span></span></a>
+        <a href="works.html"><span class="rl"><span>Works</span><span aria-hidden="true">Works</span></span></a>
+        <a href="ui-kit.html" class="active" aria-current="page"><span class="rl"><span>UI Kit</span><span aria-hidden="true">UI Kit</span></span></a>
+        <a href="journal.html"><span class="rl"><span>Journal</span><span aria-hidden="true">Journal</span></span></a>
+        <a href="contact.html"><span class="rl"><span>Contact</span><span aria-hidden="true">Contact</span></span></a>
+      </nav>
+
+      <div class="hd-right">
+        <a href="contact.html" class="header-cta-btn">
+          <span class="rl"><span>LET'S TALK</span><span aria-hidden="true">LET'S TALK</span></span>
+          <i class="hd-arrow"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17" /></svg></i>
+        </a>
+        <button class="hd-menu" id="hdMenu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menuOverlay">
+          <svg class="hd-ring" viewBox="0 0 50 50" aria-hidden="true">
+            <circle id="hdRing" cx="25" cy="25" r="24" />
+          </svg>
+          <span class="ln l1"></span><span class="ln l2"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="menu-overlay" id="menuOverlay" data-lenis-prevent role="dialog" aria-modal="true" aria-label="Site menu">
+    <div class="container mo-inner">
+      <nav class="mo-list" aria-label="Full menu">
+        <a href="index.html"><span class="mo-n">01</span><span class="mo-mask"><span class="mo-in">Home</span></span></a>
+        <a href="about.html"><span class="mo-n">02</span><span class="mo-mask"><span class="mo-in">About Studio</span></span></a>
+        <a href="services.html"><span class="mo-n">03</span><span class="mo-mask"><span class="mo-in">Services</span></span></a>
+        <a href="works.html"><span class="mo-n">04</span><span class="mo-mask"><span class="mo-in">Selected Works</span></span></a>
+        <a href="case-study.html"><span class="mo-n">05</span><span class="mo-mask"><span class="mo-in">Case Studies</span></span></a>
+        <a href="ui-kit.html"><span class="mo-n">06</span><span class="mo-mask"><span class="mo-in">UI Kit &amp; Tokens</span></span></a>
+        <a href="journal.html"><span class="mo-n">07</span><span class="mo-mask"><span class="mo-in">Journal</span></span></a>
+        <a href="contact.html"><span class="mo-n">08</span><span class="mo-mask"><span class="mo-in">Contact</span></span></a>
+      </nav>
+      <div class="mo-meta">
+        <div class="mo-fade mo-lbl">AUDIO ATMOSPHERE</div>
+        <button class="mo-fade mo-sound-btn is-muted" id="menuSoundToggle" type="button" aria-label="Toggle Sound">
+          <span id="menuSoundIcon">🔈</span>
+          <span id="menuSoundLabel">SOUND: OFF</span>
+          <span class="mo-sound-switch"><span class="mo-sound-knob"></span></span>
+        </button>
+        <div class="mo-fade mo-lbl">GET IN TOUCH</div>
+        <a class="mo-fade mo-mail" href="mailto:hello@kromatik.studio">hello@kromatik.studio</a>
+        <div class="mo-fade mo-lbl">ELSEWHERE</div>
+        <div class="mo-fade mo-soc"><a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a><a href="https://dribbble.com" target="_blank" rel="noopener">Dribbble</a><a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a></div>
+        <div class="mo-fade mo-lbl">Z&Uuml;RICH &middot; TOKYO &middot; NEW YORK</div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- ============================================================
+         01. DESIGN SYSTEM HERO & QUICK JUMP NAV
+         ============================================================ -->
+    <section class="page-hero-section uikit-hero" data-bgcolor="#142016" data-textcolor="#FFFFFF">
+      <div class="container">
+        <div class="pill-kicker on-dark">DESIGN SYSTEM v1.1 // LIVING COMPONENT INVENTORY</div>
+        <h1 class="page-hero-h1">FOUNDATIONS &amp;<br><em>UI KIT</em> LIBRARY</h1>
+        <p class="page-hero-lead">
+          Complete visual inventory of Kromatik’s color variables, typography scales, navigation chrome, form states, interactive accordions, marquee, badges, and modular card systems. Click any token to copy its CSS property.
+        </p>
+
+        <div class="about-stat-strip">
+          <div class="about-stat-box">
+            <div class="about-stat-val">03</div>
+            <div class="about-stat-lbl">Open-Source Typefaces</div>
+          </div>
+          <div class="about-stat-box">
+            <div class="about-stat-val">18+</div>
+            <div class="about-stat-lbl">Semantic CSS Tokens</div>
+          </div>
+          <div class="about-stat-box">
+            <div class="about-stat-val">10</div>
+            <div class="about-stat-lbl">Component Categories</div>
+          </div>
+          <div class="about-stat-box">
+            <div class="about-stat-val">40+</div>
+            <div class="about-stat-lbl">Production Elements</div>
+          </div>
+        </div>
+
+        <nav class="uikit-jump-bar" aria-label="UI Kit sections">
+          <a href="#uk-colors" class="uikit-jump-pill">01. Colors</a>
+          <a href="#uk-type" class="uikit-jump-pill">02. Typography</a>
+          <a href="#uk-spacing" class="uikit-jump-pill">03. Spacing &amp; Grid</a>
+          <a href="#uk-nav" class="uikit-jump-pill">04. Navigation Chrome</a>
+          <a href="#uk-buttons" class="uikit-jump-pill">05. Buttons</a>
+          <a href="#uk-badges" class="uikit-jump-pill">06. Badges &amp; Pills</a>
+          <a href="#uk-forms" class="uikit-jump-pill">07. Forms &amp; Widgets</a>
+          <a href="#uk-cards" class="uikit-jump-pill">08. Cards Library</a>
+          <a href="#uk-interactive" class="uikit-jump-pill">09. Accordions, Quotes &amp; Seal</a>
+          <a href="#uk-motion" class="uikit-jump-pill">10. Cursor &amp; Code Blocks</a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         02. COLOR PALETTE & SURFACE TOKENS
+         ============================================================ -->
+    <section class="uikit-section-surface" id="uk-colors" data-bgcolor="#1B2B1E" data-textcolor="#FFFFFF">
+      <div class="container">
+        <div class="uikit-sec-head">
+          <div>
+            <div class="pill-kicker on-dark">01 // CHROMATIC TOKENS</div>
+            <h2 class="uikit-h2">Color Palette &amp; Contrast Modes</h2>
+          </div>
+          <p class="uikit-sec-sub">Click any swatch to copy the exact CSS custom property.</p>
+        </div>
+
+        <div class="uikit-group-lbl">DARK FOREST SURFACES</div>
+        <div class="uikit-swatch-grid">
+          <button type="button" class="uikit-swatch-card" data-copy="var(--forest-dark)">
+            <div class="uikit-swatch-box" style="background: #142016; border: 1px solid rgba(255,255,255,0.18);"></div>
+            <div class="uikit-swatch-meta">
+              <strong>Forest Dark</strong>
+              <code>--forest-dark</code>
+              <span>#142016 · Primary Canvas</span>
+            </div>
+          </button>
+          <button type="button" class="uikit-swatch-card" data-copy="var(--forest-surface)">
+            <div class="uikit-swatch-box" style="background: #1B2B1E; border: 1px solid rgba(255,255,255,0.18);"></div>
+            <div class="uikit-swatch-meta">
+              <strong>Forest Surface</strong>
+              <code>--forest-surface</code>
+              <span>#1B2B1E · Card Elevation</span>
+            </div>
+          </button>
+          <button type="button" class="uikit-swatch-card" data-copy="var(--forest-surface-2)">
+            <div class="uikit-swatch-box" style="background: #233627; border: 1px solid rgba(255,255,255,0.18);"></div>
+            <div class="uikit-swatch-meta">
+              <strong>Forest Surface 2</strong>
+              <code>--forest-surface-2</code>
+              <span>#233627 · Interactive Hover</span>
+            </div>
+          </button>
+          <button type="button" class="uikit-swatch-card" data-copy="var(--ink-muted)">
+            <div class="uikit-swatch-box" style="background: #8E9E91;"></div>
+            <div class="uikit-swatch-meta">
+              <strong>Sage Muted Ink</strong>
+              <code>--ink-muted</code>
+              <span>#8E9E91 · Metadata &amp; Labels</span>
+            </div>
+          </button>
+        </div>
+
+        <div class="uikit-group-lbl">BRAND SIGNAL &amp; CREAM SURFACES</div>
+        <div class="uikit-swatch-grid">
+          <button type="button" class="uikit-swatch-card" data-copy="var(--yellow-accent)">
+            <div class="uikit-swatch-box" style="background: #E2F804;"></div>
+            <div class="uikit-swatch-meta">
+              <strong>Kinetic Acid Volt</strong>
+              <code>--yellow-accent</code>
+              <span>#E2F804 · Primary CTA &amp; Accent</span>
+            </div>
+          </button>
+          <button type="button" class="uikit-swatch-card" data-copy="var(--yellow-accent-hover)">
+            <div class="uikit-swatch-box" style="background: #D4E802;"></div>
+            <div class="uikit-swatch-meta">
+              <strong>Acid Volt Hover</strong>
+              <code>--yellow-accent-hover</code>
+              <span>#D4E802 · Active State</span>
+            </div>
+          </button>
+          <button type="button" class="uikit-swatch-card" data-copy="var(--cream-bg)">
+            <div class="uikit-swatch-box" style="background: #F6F4ED;"></div>
+            <div class="uikit-swatch-meta">
+              <strong>Editorial Alabaster</strong>
+              <code>--cream-bg</code>
+              <span>#F6F4ED · Light Surface Canvas</span>
+            </div>
+          </button>
+          <button type="button" class="uikit-swatch-card" data-copy="var(--cream-surface)">
+            <div class="uikit-swatch-box" style="background: #EFECE1;"></div>
+            <div class="uikit-swatch-meta">
+              <strong>Cream Surface</strong>
+              <code>--cream-surface</code>
+              <span>#EFECE1 · Light Elevated Cards</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         03. TYPOGRAPHY HIERARCHY, FAMILIES & FLUID SCALE
+         ============================================================ -->
+    <section class="uikit-section-cream" id="uk-type" data-bgcolor="#F6F4ED" data-textcolor="#141714">
+      <div class="container">
+        <div class="uikit-sec-head">
+          <div>
+            <div class="pill-kicker on-cream">02 // TYPOGRAPHY SYSTEM</div>
+            <h2 class="uikit-h2">Font Families, Weights &amp; Fluid Scale</h2>
+          </div>
+          <p class="uikit-sec-sub">Viewport-responsive <code>clamp()</code> typography across 3 families.</p>
+        </div>
+
+        <div class="uikit-fonts-grid">
+          <div class="uikit-font-card">
+            <div class="uikit-font-tag">DISPLAY FONT // --font-display</div>
+            <div class="uikit-font-sample-display">Aa Bb Cc<br>Space Grotesk</div>
+            <div class="uikit-font-weights">
+              <span>500 Medium</span>
+              <span>600 SemiBold</span>
+              <span>700 Bold</span>
+              <span>800 ExtraBold</span>
+            </div>
+          </div>
+
+          <div class="uikit-font-card">
+            <div class="uikit-font-tag">BODY &amp; UI FONT // --font-body</div>
+            <div class="uikit-font-sample-body">Aa Bb Cc<br>Inter UI Sans</div>
+            <div class="uikit-font-weights">
+              <span>400 Regular</span>
+              <span>500 Medium</span>
+              <span>600 SemiBold</span>
+              <span>700 Bold</span>
+            </div>
+          </div>
+
+          <div class="uikit-font-card">
+            <div class="uikit-font-tag">TECHNICAL &amp; CODE // --font-mono</div>
+            <div class="uikit-font-sample-mono">01 // 60FPS<br>JetBrains Mono</div>
+            <div class="uikit-font-weights">
+              <span>500 Medium</span>
+              <span>700 Bold</span>
+              <span>Tabular Numerals</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="uikit-type-table">
+          <div class="uikit-type-row">
+            <div class="uikit-type-meta">
+              <strong>Hero Display (<code>--fs-hero</code>)</strong>
+              <span>clamp(2.4rem, 6.2vw, 5.8rem) · LH 0.96 · -0.04em</span>
+            </div>
+            <div class="uikit-type-specimen" style="font-family: var(--font-display); font-size: clamp(2rem, 4.2vw, 3.6rem); font-weight: 800; line-height: 0.98; letter-spacing: -0.04em;">
+              Kinetic Studio Platform
+            </div>
+          </div>
+
+          <div class="uikit-type-row">
+            <div class="uikit-type-meta">
+              <strong>Section H2 (<code>--fs-h2</code>)</strong>
+              <span>clamp(2rem, 4.4vw, 3.8rem) · LH 1.05 · -0.03em</span>
+            </div>
+            <div class="uikit-type-specimen" style="font-family: var(--font-display); font-size: clamp(1.7rem, 3.1vw, 2.7rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.03em;">
+              End-to-End Creative Engineering
+            </div>
+          </div>
+
+          <div class="uikit-type-row">
+            <div class="uikit-type-meta">
+              <strong>Subsection H3 (<code>--fs-h3</code>)</strong>
+              <span>clamp(1.3rem, 2.2vw, 1.9rem) · LH 1.15 · -0.02em</span>
+            </div>
+            <div class="uikit-type-specimen" style="font-family: var(--font-display); font-size: var(--fs-h3); font-weight: 700; line-height: 1.15; letter-spacing: -0.02em;">
+              Aether Horology Real-Time WebGL Configurator
+            </div>
+          </div>
+
+          <div class="uikit-type-row">
+            <div class="uikit-type-meta">
+              <strong>Body Copy (<code>--fs-body</code>)</strong>
+              <span>clamp(0.95rem, 1.1vw, 1.05rem) · LH 1.65 · 400/500</span>
+            </div>
+            <div class="uikit-type-specimen" style="font-family: var(--font-body); font-size: var(--fs-body); line-height: 1.65; color: rgba(20, 32, 22, 0.86);">
+              We partner with ambitious founders and product teams to craft tactile web architectures, subtle Web Audio atmospheres, and high-contrast interfaces that feel effortless across every viewport.
+            </div>
+          </div>
+
+          <div class="uikit-type-row">
+            <div class="uikit-type-meta">
+              <strong>Editorial Pull-Quote (<code>.cs-quote</code>)</strong>
+              <span>Italic Display / 4px Vertical Accent Border</span>
+            </div>
+            <blockquote class="cs-quote" style="margin: 0;">
+              “Engineered with the tactile mechanical weight of a bespoke Geneva tourbillon.”
+              <footer>— Henri Vaucher, Aether Horology</footer>
+            </blockquote>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         04. SPACING SCALE & RADII
+         ============================================================ -->
+    <section class="uikit-section-dark" id="uk-spacing" data-bgcolor="#142016" data-textcolor="#FFFFFF">
+      <div class="container">
+        <div class="uikit-sec-head">
+          <div>
+            <div class="pill-kicker on-dark">03 // SPATIAL RHYTHM</div>
+            <h2 class="uikit-h2">Spacing Scale &amp; Radius System</h2>
+          </div>
+        </div>
+
+        <div class="uikit-spacing-list">
+          <button type="button" class="uikit-space-row" data-copy="var(--s-1)">
+            <code>--s-1</code><span>0.5rem (8px)</span><div class="uikit-space-bar" style="width: 16px;"></div>
+          </button>
+          <button type="button" class="uikit-space-row" data-copy="var(--s-2)">
+            <code>--s-2</code><span>1rem (16px)</span><div class="uikit-space-bar" style="width: 32px;"></div>
+          </button>
+          <button type="button" class="uikit-space-row" data-copy="var(--s-3)">
+            <code>--s-3</code><span>1.5rem (24px)</span><div class="uikit-space-bar" style="width: 56px;"></div>
+          </button>
+          <button type="button" class="uikit-space-row" data-copy="var(--s-4)">
+            <code>--s-4</code><span>2.5rem (40px)</span><div class="uikit-space-bar" style="width: 110px;"></div>
+          </button>
+          <button type="button" class="uikit-space-row" data-copy="var(--s-5)">
+            <code>--s-5</code><span>clamp(2.5rem, 5vw, 4.5rem)</span><div class="uikit-space-bar" style="width: 190px;"></div>
+          </button>
+          <button type="button" class="uikit-space-row" data-copy="var(--s-6)">
+            <code>--s-6</code><span>clamp(4.5rem, 8vw, 7.5rem)</span><div class="uikit-space-bar" style="width: 280px;"></div>
+          </button>
+        </div>
+
+        <div class="uikit-radii-row">
+          <div class="uikit-radius-box" style="border-radius: 10px;"><strong>10px</strong><span>Swatches &amp; Small Chips</span></div>
+          <div class="uikit-radius-box" style="border-radius: 14px;"><strong>14px</strong><span>Inputs &amp; Inner Thumbnails</span></div>
+          <div class="uikit-radius-box" style="border-radius: 20px;"><strong>20px</strong><span>Cards &amp; Hero Plates</span></div>
+          <div class="uikit-radius-box" style="border-radius: 999px;"><strong>999px</strong><span>Pills, Badges &amp; Buttons</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         05. NAVIGATION CHROME & BREADCRUMB COMPONENTS
+         ============================================================ -->
+    <section class="uikit-section-surface" id="uk-nav" data-bgcolor="#1B2B1E" data-textcolor="#FFFFFF">
+      <div class="container">
+        <div class="uikit-sec-head">
+          <div>
+            <div class="pill-kicker on-dark">04 // HEADER, PILLS &amp; ROUTE BANNERS</div>
+            <h2 class="uikit-h2">Navigation Chrome &amp; Editorial Breadcrumbs</h2>
+          </div>
+        </div>
+
+        <!-- Static Header Specimen -->
+        <div class="uikit-nav-specimen">
+          <div class="uikit-group-lbl" style="margin-top: 0;">GLASS FLOATING HEADER SPECIMEN</div>
+          <div class="uikit-static-header-bar">
+            <a href="index.html" class="brand-logo"><span class="hd-mark"></span><span>Kromatik<span class="dot">.</span></span></a>
+            <div class="uikit-pill-nav-preview">
+              <span class="uikit-nav-item is-active">About</span>
+              <span class="uikit-nav-item">Services</span>
+              <span class="uikit-nav-item">Works</span>
+              <span class="uikit-nav-item">UI Kit</span>
+              <span class="uikit-nav-item">Journal</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <a href="contact.html" class="header-cta-btn"><span>LET'S TALK</span><i class="hd-arrow"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17" /></svg></i></a>
+              <span class="uikit-burger-preview" aria-hidden="true"><span></span><span></span></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Breadcrumb + Reading Progress Specimen -->
+        <div class="uikit-nav-specimen" style="margin-top: 22px;">
+          <div class="uikit-group-lbl" style="margin-top: 0;">BREADCRUMB &amp; READING PROGRESS TRACK</div>
+          <div class="cs-breadcrumb-row" style="margin-bottom: 18px;">
+            <a href="works.html" class="cs-back-link">← ALL SELECTED WORKS</a>
+            <span class="pill-kicker on-dark">01 // KINETIC LUXURY</span>
+          </div>
+          <div class="uikit-progress-demo">
+            <div class="uikit-progress-fill" style="width: 64%;"></div>
+          </div>
+        </div>
+
+        <!-- Next Case Study Banner Component -->
+        <a href="case-study.html?project=nexus" class="cs-next-banner" data-cur="NEXT CASE" style="margin-top: 22px;">
+          <div class="cs-next-meta">
+            <span class="pill-kicker on-dark">NEXT CASE STUDY BANNER COMPONENT</span>
+            <h3 class="cs-next-title">Nexus Protocol — Digital Identity &amp; Design System</h3>
+          </div>
+          <div class="cs-next-arrow">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M7 17L17 7M17 7H7M17 7V17" />
+            </svg>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         06. BUTTONS & INTERACTIVE STATES MATRIX
+         ============================================================ -->
+    <section class="uikit-section-cream" id="uk-buttons" data-bgcolor="#F6F4ED" data-textcolor="#141714">
+      <div class="container">
+        <div class="uikit-sec-head">
+          <div>
+            <div class="pill-kicker on-cream">05 // INTERACTIVE CONTROLS</div>
+            <h2 class="uikit-h2">Buttons &amp; State Variants</h2>
+          </div>
+        </div>
+
+        <div class="uikit-dual-surface">
+          <div class="uikit-pad-dark">
+            <div class="uikit-group-lbl" style="margin-top: 0;">ON DARK SURFACE (#142016)</div>
+            <div class="uikit-btn-row">
+              <a href="works.html" class="hero-cta-primary">
+                <span>PRIMARY VOLT CTA</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M17 7H7M17 7V17" /></svg>
+              </a>
+              <a href="contact.html" class="hero-cta-secondary">SECONDARY GHOST</a>
+              <a href="contact.html" class="header-cta-btn">
+                <span class="rl"><span>HEADER ROLL CTA</span><span aria-hidden="true">HEADER ROLL CTA</span></span>
+                <i class="hd-arrow"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17" /></svg></i>
+              </a>
+              <button type="button" class="works-filter-btn active">FILTER ACTIVE</button>
+              <button type="button" class="works-filter-btn">FILTER IDLE</button>
+            </div>
+          </div>
+
+          <div class="uikit-pad-cream">
+            <div class="uikit-group-lbl" style="color: var(--cream-muted); margin-top: 0;">ON CREAM SURFACE (#F6F4ED)</div>
+            <div class="uikit-btn-row">
+              <a href="services.html" class="service-book-btn">SOLID OBSIDIAN CTA ↗</a>
+              <a href="about.html" class="btn-learn-more">Editorial Learn More ↗</a>
+              <a href="journal.html" class="btn-read-all">Read All Articles</a>
+              <button type="button" class="ft-top" style="color: #142016; border-color: rgba(20,32,22,0.3);">SURFACE OUTLINE ↑</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         07. BADGES, KICKERS & PILLS (Fixed Dual-Surface Contrast!)
+         ============================================================ -->
+    <section class="uikit-section-dark" id="uk-badges" data-bgcolor="#142016" data-textcolor="#FFFFFF">
+      <div class="container">
+        <div class="uikit-sec-head">
+          <div>
+            <div class="pill-kicker on-dark">06 // SIGNALS &amp; METADATA</div>
+            <h2 class="uikit-h2">Badges, Pill Kickers &amp; Tags</h2>
+          </div>
+        </div>
+
+        <div class="uikit-dual-surface">
+          <div class="uikit-pad-dark" style="background: #1B2B1E; border: 1px solid var(--forest-border);">
+            <div class="uikit-group-lbl" style="margin-top: 0;">DARK SURFACE SIGNALS</div>
+            <div class="uikit-badges-wrap">
+              <span class="pill-kicker on-dark">PILL KICKER ON DARK</span>
+              <span class="rail-badge-pill">RAIL STATUS PILL</span>
+              <a href="works.html" class="rail-badge-pill rail-badge-link">INTERACTIVE PILL LINK ↗</a>
+              <span class="work-num-pill">01 // KINETIC LUXURY</span>
+              <span class="work-award-badge">AWWWARDS SOTD</span>
+              <span class="work-tag">3D Configurator</span>
+              <span class="cs-tech-chip" style="border: 1px solid rgba(255,255,255,0.2);">WebGL 2.0</span>
+              <span class="uikit-circle-icon" aria-label="Diagonal arrow button specimen">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M17 7H7M17 7V17" /></svg>
+              </span>
+            </div>
+          </div>
+
+          <div class="uikit-pad-cream" style="background: #F6F4ED; color: #142016;">
+            <div class="uikit-group-lbl" style="color: #5C6B5F; margin-top: 0;">CREAM SURFACE SIGNALS</div>
+            <div class="uikit-badges-wrap">
+              <span class="pill-kicker on-cream uikit-pill-cream-fix">PILL KICKER ON CREAM</span>
+              <span class="uikit-cream-tag">EDITORIAL TAG</span>
+              <span class="cs-tech-chip">GLSL Shaders</span>
+              <button type="button" class="uikit-clap-demo" id="uikitClapDemo">👏 Appreciate <strong id="uikitClapNum">348</strong></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         08. FORM CONTROLS & INTERACTIVE WIDGETS
+         ============================================================ -->
+    <section class="uikit-section-surface" id="uk-forms" data-bgcolor="#1B2B1E" data-textcolor="#FFFFFF">
+      <div class="container">
+        <div class="uikit-sec-head">
+          <div>
+            <div class="pill-kicker on-dark">07 // INPUTS, SEARCH &amp; ESTIMATOR</div>
+            <h2 class="uikit-h2">Form Fields, Search Bar &amp; Scope Planner</h2>
+          </div>
+        </div>
+
+        <div class="uikit-forms-grid">
+          <div class="contact-form-card" style="background: #142016;">
+            <div class="form-group">
+              <label class="form-label">TOGGLE CHIP GROUP (INTERACTIVE)</label>
+              <div class="form-chip-row">
+                <button type="button" class="form-chip active" data-val="Design System">Design System</button>
+                <button type="button" class="form-chip" data-val="WebGL Shaders">WebGL Shaders</button>
+                <button type="button" class="form-chip" data-val="Motion Specs">Motion Specs</button>
+              </div>
+            </div>
+            <div class="form-input-row">
+              <div class="form-group">
+                <label class="form-label" for="ukInputNormal">DEFAULT TEXT INPUT</label>
+                <input class="form-input" id="ukInputNormal" type="text" value="Elena Vance">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="ukInputError">VALIDATION ERROR STATE</label>
+                <input class="form-input has-error" id="ukInputError" type="email" value="invalid-email">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ukSearchDemo">JOURNAL SEARCH INPUT SPECIMEN</label>
+              <input class="form-input" id="ukSearchDemo" type="search" placeholder="Search essays, shaders, or case studies...">
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+              <label class="form-label" for="ukTextarea">TEXTAREA COMPONENT</label>
+              <textarea class="form-input form-textarea" id="ukTextarea" rows="2" placeholder="Describe project goals..."></textarea>
+            </div>
+          </div>
+
+          <div class="uikit-widgets-col">
+            <div class="contact-direct-card" style="background: #142016;">
+              <span class="cs-meta-lbl">WORLD CLOCK TELEMETRY</span>
+              <div class="contact-clocks-grid" style="margin-top: 14px;">
+                <div class="clock-card">
+                  <div class="clock-city">ZÜRICH</div>
+                  <div class="clock-time" id="clockZurich">--:--:--</div>
+                  <div class="clock-tz">Europe / CET</div>
+                </div>
+                <div class="clock-card">
+                  <div class="clock-city">TOKYO</div>
+                  <div class="clock-time" id="clockTokyo">--:--:--</div>
+                  <div class="clock-tz">Asia / JST</div>
+                </div>
+                <div class="clock-card">
+                  <div class="clock-city">NEW YORK</div>
+                  <div class="clock-time" id="clockNYC">--:--:--</div>
+                  <div class="clock-tz">America / EST</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive Scope Planner Mini Specimen -->
+            <div class="contact-direct-card" style="background: #142016;">
+              <span class="cs-meta-lbl">INTERACTIVE SCOPE TIER PILLS</span>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 18px;" id="uikitPlanDemo">
+                <button type="button" class="form-chip active" data-tier="$35k" data-days="4–6 Weeks">Brand Sprint</button>
+                <button type="button" class="form-chip" data-tier="$85k" data-days="8–10 Weeks">WebGL Flagship</button>
+                <button type="button" class="form-chip" data-tier="$120k+" data-days="12–16 Weeks">Full Ecosystem</button>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                <strong id="uikitPlanPrice" style="font-family: var(--font-display); font-size: 2rem; color: var(--yellow-accent);">$35k</strong>
+                <span id="uikitPlanTime" style="font-size: 0.85rem; color: var(--ink-muted);">Timeline: 4–6 Weeks</span>
+              </div>
+            </div>
+
+            <div class="contact-direct-card" style="background: #142016; display: flex; align-items: center; justify-content: space-between; gap: 16px;">
+              <div>
+                <span class="cs-meta-lbl">AMBIENT SOUND SYNTHESIZER</span>
+                <div style="font-size: 0.9rem; color: rgba(255,255,255,0.78); margin-top: 4px;">Header &amp; drawer toggle switch</div>
+              </div>
+              <button class="mo-sound-btn is-muted" id="uikitSoundDemo" type="button" aria-label="Demo Sound Switch" style="opacity: 1;">
+                <span>🔈</span>
+                <span>SOUND DEMO</span>
+                <span class="mo-sound-switch"><span class="mo-sound-knob"></span></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         09. FULL CARDS ARCHITECTURE LIBRARY
+         ============================================================ -->
+    <section class="uikit-section-cream" id="uk-cards" data-bgcolor="#F6F4ED" data-textcolor="#141714">
+      <div class="container">
+        <div class="uikit-sec-head">
+          <div>
+            <div class="pill-kicker on-cream">08 // COMPOSITE CARDS LIBRARY</div>
+            <h2 class="uikit-h2">Service, Goal, Work, Team, Pricing &amp; Journal Cards</h2>
+          </div>
+        </div>
+
+        <!-- Row 1: Service Featured + Service Dark + Hero Goal Stats Card -->
+        <div class="uikit-cards-showcase">
+          <a href="services.html#brand" class="svc-card featured">
+            <div class="svc-card-top">
+              <div class="svc-icon-box">✦</div>
+              <div class="svc-arrow-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M17 7H7M17 7V17" /></svg>
+              </div>
+            </div>
+            <div>
+              <h3 class="svc-card-title">FEATURED VOLT CARD</h3>
+              <p class="svc-card-desc">Primary discipline card pairing #E2F804 background with crisp dark typography.</p>
+            </div>
+          </a>
+
+          <a href="services.html#engineering" class="svc-card dark" style="background: #142016;">
+            <div class="svc-card-top">
+              <div class="svc-icon-box">&lt;/&gt;</div>
+              <div class="svc-arrow-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M17 7H7M17 7V17" /></svg>
+              </div>
+            </div>
+            <div>
+              <h3 class="svc-card-title">DARK OLIVE CARD</h3>
+              <p class="svc-card-desc">3D tilt architectural card with subtle surface borders and directional arrow.</p>
+            </div>
+          </a>
+
+          <div class="hero-goal-card" style="width: 100%; margin: 0;">
+            <div class="goal-card-header">
+              <div class="goal-kicker">HERO GOAL CARD</div>
+              <div class="goal-sub">Floating stats specimen</div>
+            </div>
+            <div class="goal-divider"></div>
+            <div class="goal-stats-grid">
+              <div class="goal-stat-row">
+                <div>
+                  <div class="goal-num">120+</div>
+                  <div class="goal-label">Digital Releases</div>
+                </div>
+                <svg class="goal-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17" /></svg>
+              </div>
+              <div class="goal-divider goal-stat-divider"></div>
+              <div class="goal-stat-row">
+                <div>
+                  <div class="goal-num">38+</div>
+                  <div class="goal-label">Global Honors</div>
+                </div>
+                <svg class="goal-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17" /></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 2: Work Card + Team Profile Card + Engagement Tier Card -->
+        <div class="uikit-cards-showcase" style="margin-top: 28px;">
+          <a href="case-study.html?project=aether" class="work-card archive-work-card" data-cur="EXPLORE" style="background: #142016; color: #FFFFFF;">
+            <div class="work-card-topbar">
+              <span class="work-num-pill">WORK CARD // 01</span>
+              <span class="work-award-badge">AWWWARDS SOTD</span>
+            </div>
+            <div class="work-image-frame">
+              <picture>
+                <source srcset="assets/images/commission-1.webp" type="image/webp">
+                <img src="assets/images/commission-1.jpg" alt="Aether Work Card Specimen" width="800" height="600" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <div class="work-info-block">
+              <div class="work-client-tag">AETHER HOROLOGY</div>
+              <h3 class="work-title" style="color: #FFFFFF !important;">Interactive Timepiece Platform</h3>
+              <div class="work-tags-row">
+                <span class="work-tag">3D Configurator</span>
+                <span class="work-tag">WebGL</span>
+              </div>
+            </div>
+          </a>
+
+          <div class="team-profile-card">
+            <div class="team-profile-img" style="aspect-ratio: 16 / 11;">
+              <picture>
+                <source srcset="assets/images/team-elena.webp" type="image/webp">
+                <img src="assets/images/team-elena.jpg" alt="Team Profile Card Specimen" width="600" height="450" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <div class="team-profile-meta" style="color: #FFFFFF;">
+              <div class="team-profile-role">TEAM CARD // ECD</div>
+              <h3 class="team-profile-name" style="color: #FFFFFF !important;">Elena Vance</h3>
+              <p class="team-profile-bio" style="color: rgba(255,255,255,0.75) !important;">Partner leadership card with portrait zoom hover and role kicker.</p>
+            </div>
+          </div>
+
+          <div class="engagement-card featured-dark" style="color: #FFFFFF;">
+            <span class="work-num-pill" style="color: var(--yellow-accent);">ENGAGEMENT MODEL CARD</span>
+            <h3 class="engagement-title" style="color: #FFFFFF !important;">2-Week Precision Sprint</h3>
+            <p class="engagement-desc" style="color: rgba(255,255,255,0.78) !important;">High-velocity strategic design &amp; interactive hero prototype tier.</p>
+            <div class="engagement-price">$18k Flat Sprint</div>
+            <a href="services.html" class="hero-cta-primary" style="width: 100%; justify-content: center;">VIEW SERVICE TIERS ↗</a>
+          </div>
+        </div>
+
+        <!-- Row 3: Cream Principle Card + Deliverables Card + Journal Card -->
+        <div class="uikit-cards-showcase" style="margin-top: 28px;">
+          <div class="principle-card">
+            <span class="principle-num">PRINCIPLE CARD // 01</span>
+            <h3 class="principle-title">Cream Content Card</h3>
+            <p class="principle-desc">Used across About methodology blocks and narrative highlights on warm cream surfaces.</p>
+          </div>
+
+          <div class="deliverables-card">
+            <div class="deliverables-title">DELIVERABLES CHECKLIST CARD</div>
+            <ul class="deliverables-list">
+              <li><strong>Visual Narrative:</strong> Chromatic tokens &amp; direction.</li>
+              <li><strong>Motion Identity:</strong> Signature easing &amp; Web Audio SFX.</li>
+              <li><strong>Production Code:</strong> 60fps semantic HTML5 + GSAP 3.</li>
+            </ul>
+          </div>
+
+          <a href="article.html" class="uikit-journal-demo-card">
+            <div class="uikit-journal-demo-img">
+              <picture>
+                <source srcset="assets/images/blog-1.webp" type="image/webp">
+                <img src="assets/images/blog-1.jpg" alt="Journal Card Specimen" width="600" height="400" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <div style="padding: 20px;">
+              <div style="font-size: 0.72rem; font-weight: 800; color: #5C6B5F; letter-spacing: 0.08em;">JOURNAL CARD · 6 MIN READ</div>
+              <h3 style="font-family: var(--font-display); font-size: 1.15rem; font-weight: 800; margin: 8px 0 0; color: #142016 !important;">The Digital Innovation Studio Essay ↗</h3>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         10. INTERACTIVE ACCORDION, ACCOLADES ROW, SEAL & MARQUEE
+         ============================================================ -->
+    <section class="uikit-section-dark" id="uk-interactive" data-bgcolor="#142016" data-textcolor="#FFFFFF">
+      <div class="container">
+        <div class="uikit-sec-head">
+          <div>
+            <div class="pill-kicker on-dark">09 // INTERACTIVE PATTERNS</div>
+            <h2 class="uikit-h2">FAQ Accordion, Accolade Rows &amp; Rotating Seal</h2>
+          </div>
+        </div>
+
+        <div class="uikit-forms-grid">
+          <!-- Interactive Accordion Specimen -->
+          <div>
+            <div class="uikit-group-lbl" style="margin-top: 0;">LIVE FAQ ACCORDION ITEMS</div>
+            <div class="uikit-faq-demo">
+              <div class="faq-item on">
+                <button class="faq-toggle" type="button" aria-expanded="true">
+                  <span class="faq-q-title">How are design tokens mapped across dark and cream themes?</span>
+                  <span class="faq-plus">+</span>
+                </button>
+                <div class="faq-answer-panel">
+                  <div class="faq-answer-inner">
+                    <p>Every surface and foreground variable resolves via CSS custom properties inside <code>style.css</code> paired with scroll-triggered color interpolation.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button class="faq-toggle" type="button" aria-expanded="false">
+                  <span class="faq-q-title">Do all showcase cards and award rows link to Case Studies?</span>
+                  <span class="faq-plus">+</span>
+                </button>
+                <div class="faq-answer-panel">
+                  <div class="faq-answer-inner">
+                    <p>Yes—all 6 selected works, 6 award rows, and 3 service offerings link directly to dedicated detail or inquiry routes.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Accolade Row Specimen -->
+            <div class="uikit-group-lbl">ACCOLADE ROW SPECIMEN (LINKED + HOVER PREVIEW)</div>
+            <a href="case-study.html?project=aether" class="accolade-row" data-img="assets/images/accolade-1.jpg" style="margin-top: 10px;">
+              <span class="accolade-year">2026 // 01</span>
+              <span class="accolade-title">AWWWARDS SITE OF THE DAY</span>
+              <span class="accolade-project">Aether Horology // WebGL Configurator</span>
+              <span class="accolade-arrow">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M17 7H7M17 7V17" /></svg>
+              </span>
+            </a>
+          </div>
+
+          <!-- Rotating Circular Seal + Testimonial Quote Tabs Specimen -->
+          <div style="display: flex; flex-direction: column; gap: 22px;">
+            <div class="contact-direct-card" style="display: flex; align-items: center; justify-content: space-between; gap: 24px;">
+              <div>
+                <span class="cs-meta-lbl">ROTATING KINETIC SEAL BADGE</span>
+                <p style="font-size: 0.9rem; color: rgba(255,255,255,0.78); margin: 8px 0 0;">Circular SVG textPath badge with hover cursor override.</p>
+              </div>
+              <div class="circular-seal-badge" style="position: relative; right: auto; bottom: auto; flex-shrink: 0;" data-cur="SPIN">
+                <svg class="circular-seal-svg" viewBox="0 0 200 200" aria-hidden="true">
+                  <path id="uikitSealPath" d="M100,100 m-70,0 a70,70 0 1,1 140,0 a70,70 0 1,1 -140,0" fill="none" />
+                  <text class="circular-seal-text">
+                    <textPath href="#uikitSealPath" startOffset="0%">KROMATIK UI KIT • DESIGN SYSTEM • 2026 •</textPath>
+                  </text>
+                </svg>
+                <div class="circular-seal-center">✦</div>
+              </div>
+            </div>
+
+            <div class="contact-direct-card">
+              <span class="cs-meta-lbl">CLIENT VOICE SWITCHER TABS</span>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;">
+                <button type="button" class="q-tab-btn active">Aether SA</button>
+                <button type="button" class="q-tab-btn">Nexus Core</button>
+                <button type="button" class="q-tab-btn">Volt Audio</button>
+                <button type="button" class="q-tab-btn">Lumen Ltd</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         11. OPTICAL CURSOR & DEVELOPER CODE SNIPPET
+         ============================================================ -->
+    <section class="uikit-section-surface" id="uk-motion" data-bgcolor="#1B2B1E" data-textcolor="#FFFFFF">
+      <div class="container">
+        <div class="uikit-sec-head">
+          <div>
+            <div class="pill-kicker on-dark">10 // CURSOR STATES &amp; CODE SPECIMENS</div>
+            <h2 class="uikit-h2">Optical Cursor &amp; Technical Blocks</h2>
+          </div>
+        </div>
+
+        <div class="uikit-cursor-pads" style="margin-bottom: 28px;">
+          <div class="uikit-cur-pad" style="background: #142016;">
+            <span>DEFAULT STATE</span>
+            <p>8px White Dot + 32px Ring</p>
+          </div>
+          <a href="works.html" class="uikit-cur-pad" style="background: #142016;">
+            <span>INTERACTIVE HOVER</span>
+            <p>Morphs into 48px Inverting Lens</p>
+          </a>
+          <a href="case-study.html" class="uikit-cur-pad" data-cur="VIEW" style="background: #142016;">
+            <span>CUSTOM BADGE ([data-cur])</span>
+            <p>Expands to 72px "VIEW" Pill</p>
+          </a>
+        </div>
+
+        <div class="code-snippet-box" style="background: #0E1610; border: 1px solid var(--forest-border); border-radius: 16px; overflow: hidden;">
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; border-bottom: 1px solid var(--forest-border);">
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--yellow-accent);">TOKEN EXPORT // css-variables.css</span>
+            <button type="button" class="code-copy-btn" data-copy="var(--yellow-accent)" style="padding: 6px 12px; border-radius: 6px; border: 1px solid var(--forest-border); background: rgba(255,255,255,0.06); color: #FFF; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; cursor: pointer;">COPY ACCENT</button>
+          </div>
+          <pre style="margin: 0; padding: 20px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 0.86rem; color: #A5D6A7;"><code>:root {
+  --forest-dark: #142016;
+  --yellow-accent: #E2F804;
+  --cream-bg: #F6F4ED;
+  --font-display: 'Space Grotesk', sans-serif;
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer" id="contact" data-bgcolor="#0E1610" data-textcolor="#FFFFFF">
+      <div class="container ft-inner">
+        <div class="footer-cta-box ft-cta">
+          <div class="pill-kicker on-dark">START A CONVERSATION</div>
+          <h2 class="footer-cta-h2 ft-title">
+            <span class="ft-line"><span class="ft-line-in">LET'S BUILD SOMETHING</span></span>
+            <span class="ft-line"><span class="ft-line-in">UNFORGETTABLE <em>TOGETHER</em></span></span>
+          </h2>
+          <div class="ft-btnwrap">
+            <a href="mailto:hello@kromatik.studio" class="footer-email-btn" data-cur="EMAIL">
+              <svg viewBox="0 0 24 24">
+                <path d="M7 17L17 7M17 7H7M17 7V17" />
+              </svg>
+              <span>hello@kromatik.studio</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="ft-grid">
+          <div class="ft-col">
+            <div class="ft-h">STUDIO</div>
+            <a href="about.html">About</a>
+            <a href="index.html#process">Process</a>
+            <a href="index.html#atelier">Atelier</a>
+            <a href="ui-kit.html">UI Kit</a>
+            <a href="contact.html">Contact</a>
+          </div>
+          <div class="ft-col">
+            <div class="ft-h">WORK</div>
+            <a href="services.html">Services</a>
+            <a href="works.html">Selected Works</a>
+            <a href="case-study.html">Case Studies</a>
+            <a href="index.html#accolades">Awards</a>
+            <a href="journal.html">Journal</a>
+          </div>
+          <div class="ft-col">
+            <div class="ft-h">SOCIAL</div>
+            <a href="https://instagram.com" target="_blank" rel="noopener">Instagram &#8599;</a>
+            <a href="https://dribbble.com" target="_blank" rel="noopener">Dribbble &#8599;</a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn &#8599;</a>
+            <a href="https://behance.net" target="_blank" rel="noopener">Behance &#8599;</a>
+          </div>
+          <div class="ft-col">
+            <div class="ft-h">OFFICES</div><span>Z&uuml;rich</span><span>Tokyo</span><span>New York</span>
+          </div>
+        </div>
+
+        <div class="ft-wordmark" id="ftWordmark" aria-label="Kromatik">
+          <span class="ft-char-wrap"><span class="ft-char">K</span></span>
+          <span class="ft-char-wrap"><span class="ft-char">R</span></span>
+          <span class="ft-char-wrap"><span class="ft-char">O</span></span>
+          <span class="ft-char-wrap"><span class="ft-char">M</span></span>
+          <span class="ft-char-wrap"><span class="ft-char">A</span></span>
+          <span class="ft-char-wrap"><span class="ft-char">T</span></span>
+          <span class="ft-char-wrap"><span class="ft-char">I</span></span>
+          <span class="ft-char-wrap"><span class="ft-char">K</span></span>
+        </div>
+
+        <div class="footer-bottom-strip">
+          <div class="brand-logo brand-logo-compact">Kromatik<span class="dot">.</span></div>
+          <div>&copy; 2026 Kromatik Studio. All rights reserved.</div>
+          <button class="ft-top" id="ftTop" type="button">BACK TO TOP &#8593;</button>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script src="assets/js/main.js"></script>
+</body>
+
+</html>

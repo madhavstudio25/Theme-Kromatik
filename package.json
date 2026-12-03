@@ -1,0 +1,21 @@
+{
+  "name": "kromatik-digital-atelier-template",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Kromatik — Awwwards-Tier Creative Agency & Digital Atelier HTML5 Template powered by GSAP 3, ScrollTrigger, Lenis, and Web Audio API.",
+  "scripts": {
+    "dev": "npx --yes serve Template -l 3000",
+    "preview": "npx --yes serve Template -l 4173",
+    "start": "python3 -m http.server 3000 --directory Template"
+  },
+  "keywords": [
+    "creative-agency",
+    "html5-template",
+    "gsap",
+    "lenis",
+    "webgl",
+    "editorial",
+    "design-system"
+  ],
+  "license": "Commercial"
+}

@@ -1485,13 +1485,17 @@ function initHeader() {
   var nav = document.getElementById('hdNav'), pill = document.getElementById('hdPill');
   var links = nav ? [].slice.call(nav.querySelectorAll('a')) : [];
   var ring = document.getElementById('hdRing');
-  var active = null, hidden = false, C = 150.8;
+  var active = nav ? nav.querySelector('a.active') : null, hidden = false, C = 150.8;
   var lastY = window.scrollY || 0;
 
   // Guarantee header is fully loaded and 100% visible immediately (no stuck opacity or dull state)
   gsap.set(hd, { yPercent: 0, opacity: 1, visibility: 'visible', clearProps: 'opacity' });
   hd.style.opacity = '1';
   hd.style.visibility = 'visible';
+
+  if (active) {
+    requestAnimationFrame(function () { place(active); });
+  }
 
   function place(a) {
     if (!pill) return;
@@ -1543,6 +1547,15 @@ function initHeader() {
 
   function updateActiveNav() {
     if (!nav) return;
+    // On inner subpages (without #hero), keep HTML .active link highlighted cleanly
+    if (!document.getElementById('hero')) {
+      var pageActive = nav.querySelector('a.active');
+      if (pageActive && pageActive !== active) {
+        active = pageActive;
+        place(pageActive);
+      }
+      return;
+    }
     var mid = window.innerHeight * 0.45;
     var curNavSec = null;
     for (var i = 0; i < secIds.length; i++) {
@@ -1652,9 +1665,11 @@ function initFooterParallax() {
     if (lenisInstance) lenisInstance.scrollTo(0, { duration: 1.8 }); else window.scrollTo({ top: 0, behavior: 'smooth' });
   });
   if (!ft || reduce || typeof gsap === 'undefined') return;
+  // Compact inner-page footers without the 22rem wordmark render immediately without vertical scrub offsets
+  if (!ft.querySelector('.ft-wordmark')) return;
 
   // each layer travels a different distance = depth; scrub ties it to the scrollbar
-  gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: ft, start: 'top bottom', end: 'bottom bottom', scrub: 0.8 } })
+  gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: ft, start: 'top bottom', end: 'bottom bottom', scrub: 0.8, invalidateOnRefresh: true } })
     .fromTo('.ft-cta .pill-kicker', { y: 120, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3 }, 0)
     .fromTo('.ft-line-in', { yPercent: 115 }, { yPercent: 0, duration: 0.45, stagger: 0.12 }, 0.05)
     .fromTo('.ft-btnwrap', { y: 220, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45 }, 0.15)
@@ -1808,8 +1823,15 @@ document.addEventListener('DOMContentLoaded', function () {
   initCardGlares();
   // initClickBursts(); // Disabled to remove unnecessary click clutter
   initStudioSound();
+  initCaseStudyLoader();
+  initWorksArchiveFilter();
+  initContactStudioFlow();
+  initUiKitStudio();
   if (window.ScrollTrigger) {
     ScrollTrigger.refresh();
+    window.addEventListener('load', function () {
+      ScrollTrigger.refresh();
+    }, { once: true });
   }
 });
 
@@ -2090,3 +2112,388 @@ function initArticleExperience() {
   }
 }
 initArticleExperience();
+
+
+/* ============================================================
+   27. CASE STUDY DYNAMIC LOADER (case-study.html?project=...)
+   ============================================================ */
+function initCaseStudyLoader() {
+  var titleEl = document.getElementById('csTitle');
+  if (!titleEl) return;
+
+  var PROJECTS = {
+    aether: {
+      kicker: '01 // KINETIC LUXURY',
+      title: 'Aether Horology:<br>Interactive Timepiece Platform',
+      lead: 'Engineering a sub-millimeter WebGL timepiece configurator with tactile acoustic feedback, real-time raytraced reflections, and bespoke kinetic typography.',
+      client: 'Aether Horology SA',
+      discipline: '3D WebGL & Kinetic Brand',
+      year: '2026',
+      award: 'AWWWARDS SOTD',
+      imgWebp: 'assets/images/commission-1.webp',
+      imgJpg: 'assets/images/commission-1.jpg',
+      gal1: 'commission-2',
+      gal2: 'commission-3',
+      metrics: [
+        { num: '+340%', lbl: 'Configurator Session Dwell Time' },
+        { num: '60 FPS', lbl: 'Consistent Mobile & Desktop Lock' },
+        { num: '4.8×', lbl: 'Private Salon Allocation Inquiries' }
+      ],
+      stack: ['WebGL 2.0', 'GLSL Shaders', 'GSAP 3', 'Web Audio API', 'Lenis Scroll'],
+      nextId: 'nexus',
+      nextTitle: 'Nexus Protocol — Digital Identity & Design System'
+    },
+    nexus: {
+      kicker: '02 // AI DATA CORE',
+      title: 'Nexus Protocol:<br>Digital Identity &amp; Design System',
+      lead: 'Constructing a spatial node canvas, cryptographic telemetry system, and multi-brand design token architecture for an autonomous infrastructure network.',
+      client: 'Nexus Protocol Foundation',
+      discipline: 'Spatial Canvas & Motion System',
+      year: '2025',
+      award: 'FWA OF THE MONTH',
+      imgWebp: 'assets/images/commission-2.webp',
+      imgJpg: 'assets/images/commission-2.jpg',
+      gal1: 'commission-4',
+      gal2: 'commission-5',
+      metrics: [
+        { num: '140+', lbl: 'Tokenized Component Primitives' },
+        { num: '0.4s', lbl: 'Global Edge Time-to-Interactive' },
+        { num: '+215%', lbl: 'Developer SDK Adoption Velocity' }
+      ],
+      stack: ['Canvas 2D', 'Design Tokens', 'GSAP ScrollTrigger', 'Vanilla ES6', 'SVG Choreography'],
+      nextId: 'volt',
+      nextTitle: 'Volt Acoustics — Tactile Sound Experience'
+    },
+    volt: {
+      kicker: '03 // SPATIAL SYNTH',
+      title: 'Volt Acoustics:<br>Tactile Sound Experience',
+      lead: 'Translating analog modular synthesizer hardware into a browser-native spatial instrument powered by Web Audio oscillators and custom GLSL wave shaders.',
+      client: 'Volt Audio Instruments',
+      discipline: 'Web Audio API & Shader Dev',
+      year: '2025',
+      award: 'SITE OF THE MONTH',
+      imgWebp: 'assets/images/commission-3.webp',
+      imgJpg: 'assets/images/commission-3.jpg',
+      gal1: 'commission-1',
+      gal2: 'commission-6',
+      metrics: [
+        { num: '12ms', lbl: 'Zero-Sample Procedural Latency' },
+        { num: '92K', lbl: 'Synthesizer Presets Shared Live' },
+        { num: 'SOLD OUT', lbl: 'Launch Batch Hardware Pre-Orders' }
+      ],
+      stack: ['Web Audio API', 'Custom GLSL', 'Rotary Physics', 'Pointer Events'],
+      nextId: 'biennale',
+      nextTitle: 'Biennale Zürich — Spatial Exhibition Pavilion'
+    },
+    biennale: {
+      kicker: '04 // EXHIBITION',
+      title: 'Biennale Zürich:<br>Spatial Exhibition Pavilion',
+      lead: 'Curating a multi-room digital architecture pavilion combining archival photography, kinetic typography walls, and fluid horizon scrolling.',
+      client: 'Kunsthalle & Biennale Zürich',
+      discipline: 'Immersive Arch & Fluid Motion',
+      year: '2025',
+      award: 'CANNES LIONS BRONZE',
+      imgWebp: 'assets/images/commission-4.webp',
+      imgJpg: 'assets/images/commission-4.jpg',
+      gal1: 'commission-2',
+      gal2: 'commission-5',
+      metrics: [
+        { num: '1.8M', lbl: 'Virtual Pavilion Exhibition Visits' },
+        { num: '6m 42s', lbl: 'Average Exhibition Exploration Time' },
+        { num: '99/100', lbl: 'Lighthouse Accessibility Score' }
+      ],
+      stack: ['GSAP Pinning', 'Lenis Momentum', 'Semantic HTML5', 'WebP Suite'],
+      nextId: 'lumen',
+      nextTitle: 'Lumen Capital — Enterprise Liquidity Platform'
+    },
+    lumen: {
+      kicker: '05 // FINTECH CORE',
+      title: 'Lumen Capital:<br>Enterprise Liquidity Platform',
+      lead: 'Designing high-frequency capital telemetry, institutional dark-mode clarity, and crisp tabular motion for a Zurich algorithmic liquidity desk.',
+      client: 'Lumen Capital Markets',
+      discipline: 'High-Frequency UI & WebGL',
+      year: '2024',
+      award: 'WEBBY AWARDS WINNER',
+      imgWebp: 'assets/images/commission-5.webp',
+      imgJpg: 'assets/images/commission-5.jpg',
+      gal1: 'commission-1',
+      gal2: 'commission-4',
+      metrics: [
+        { num: '$4.2B', lbl: 'Quarterly Settled Volume Tracked' },
+        { num: '100%', lbl: 'WCAG AA Dark Surface Contrast' },
+        { num: '-48%', lbl: 'Institutional Onboarding Friction' }
+      ],
+      stack: ['Tabular CSS', 'GSAP Timeline', 'Live Streams', 'Design Tokens'],
+      nextId: 'kaizen',
+      nextTitle: 'Kaizen Kinetics — Motion-Led Commerce Experience'
+    },
+    kaizen: {
+      kicker: '06 // METAVERSE',
+      title: 'Kaizen Kinetics:<br>Motion-Led Commerce Experience',
+      lead: 'Merging Tokyo brutalist variable typography with seamless fluid transitions and interactive capsule storytelling for an avant-garde streetwear flagship.',
+      client: 'Kaizen Atelier Tokyo',
+      discipline: '3D Interactive & Kinetic Identity',
+      year: '2024',
+      award: 'TOKYO TDC AWARD',
+      imgWebp: 'assets/images/commission-6.webp',
+      imgJpg: 'assets/images/commission-6.jpg',
+      gal1: 'commission-3',
+      gal2: 'commission-2',
+      metrics: [
+        { num: '+285%', lbl: 'Capsule Drop Conversion Uplift' },
+        { num: '18s', lbl: 'Average Add-to-Bag Checkout Flow' },
+        { num: '14', lbl: 'International Editorial Features' }
+      ],
+      stack: ['Variable Fonts', 'Magnetic Cursor', 'GSAP ScrollTrigger', 'Responsive Grid'],
+      nextId: 'aether',
+      nextTitle: 'Aether Horology — Interactive Timepiece Platform'
+    }
+  };
+
+  var params = new URLSearchParams(window.location.search);
+  var key = (params.get('project') || 'aether').toLowerCase();
+  var proj = PROJECTS[key] || PROJECTS.aether;
+
+  document.title = 'Case Study — ' + proj.client + ' | Kromatik';
+  var setTxt = function (id, val, html) {
+    var el = document.getElementById(id);
+    if (el) {
+      if (html) el.innerHTML = val;
+      else el.textContent = val;
+    }
+  };
+
+  setTxt('csKicker', proj.kicker);
+  setTxt('csTitle', proj.title, true);
+  setTxt('csLead', proj.lead);
+  setTxt('csClient', proj.client);
+  setTxt('csDiscipline', proj.discipline);
+  setTxt('csYear', proj.year);
+  setTxt('csAward', proj.award);
+  setTxt('csNextTitle', proj.nextTitle);
+
+  var heroWebp = document.getElementById('csHeroWebp');
+  var heroImg = document.getElementById('csHeroImg');
+  if (heroWebp) heroWebp.srcset = proj.imgWebp;
+  if (heroImg) {
+    heroImg.src = proj.imgJpg;
+    heroImg.alt = proj.client + ' Case Study Visual';
+  }
+
+  var g1w = document.getElementById('csGal1Webp'), g1i = document.getElementById('csGal1Img');
+  var g2w = document.getElementById('csGal2Webp'), g2i = document.getElementById('csGal2Img');
+  if (g1w) g1w.srcset = 'assets/images/' + proj.gal1 + '.webp';
+  if (g1i) g1i.src = 'assets/images/' + proj.gal1 + '.jpg';
+  if (g2w) g2w.srcset = 'assets/images/' + proj.gal2 + '.webp';
+  if (g2i) g2i.src = 'assets/images/' + proj.gal2 + '.jpg';
+
+  var metricsWrap = document.getElementById('csMetrics');
+  if (metricsWrap && proj.metrics) {
+    metricsWrap.innerHTML = proj.metrics.map(function (m) {
+      return '<div class="cs-metric-item"><div class="cs-metric-num">' + m.num + '</div><div class="cs-metric-label">' + m.lbl + '</div></div>';
+    }).join('');
+  }
+
+  var stackWrap = document.getElementById('csTechStack');
+  if (stackWrap && proj.stack) {
+    stackWrap.innerHTML = proj.stack.map(function (s) {
+      return '<span class="cs-tech-chip">' + s + '</span>';
+    }).join('');
+  }
+
+  var nextBanner = document.getElementById('csNextBanner');
+  if (nextBanner) {
+    nextBanner.href = 'case-study.html?project=' + proj.nextId;
+  }
+}
+
+/* ============================================================
+   28. WORKS ARCHIVE FILTER (works.html)
+   ============================================================ */
+function initWorksArchiveFilter() {
+  var btns = document.querySelectorAll('.works-filter-btn');
+  var cards = document.querySelectorAll('.archive-work-card');
+  var countEl = document.getElementById('worksArchiveCount');
+  if (!btns.length || !cards.length) return;
+
+  btns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var filter = btn.getAttribute('data-filter');
+      btns.forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+
+      var visibleCount = 0;
+      cards.forEach(function (card) {
+        var cats = (card.getAttribute('data-category') || '').split(/\s+/);
+        var show = filter === 'all' || cats.indexOf(filter) !== -1;
+        card.style.display = show ? 'flex' : 'none';
+        if (show) visibleCount++;
+      });
+
+      if (countEl) {
+        countEl.textContent = 'Showing ' + visibleCount + ' of ' + cards.length + ' Case Studies';
+      }
+      if (window.ScrollTrigger) ScrollTrigger.refresh();
+    });
+  });
+}
+
+/* ============================================================
+   29. STUDIO CONTACT & LIVE WORLD CLOCKS (contact.html)
+   ============================================================ */
+function initContactStudioFlow() {
+  var zurichEl = document.getElementById('clockZurich');
+  var tokyoEl = document.getElementById('clockTokyo');
+  var nycEl = document.getElementById('clockNYC');
+
+  if (zurichEl || tokyoEl || nycEl) {
+    function tickClocks() {
+      try {
+        var now = new Date();
+        if (zurichEl) zurichEl.textContent = now.toLocaleTimeString('en-GB', { timeZone: 'Europe/Zurich', hour12: false });
+        if (tokyoEl) tokyoEl.textContent = now.toLocaleTimeString('en-GB', { timeZone: 'Asia/Tokyo', hour12: false });
+        if (nycEl) nycEl.textContent = now.toLocaleTimeString('en-GB', { timeZone: 'America/New_York', hour12: false });
+      } catch (e) {}
+    }
+    tickClocks();
+    setInterval(tickClocks, 1000);
+  }
+
+  // Chip toggles
+  document.querySelectorAll('.form-chip-row').forEach(function (group) {
+    var chips = group.querySelectorAll('.form-chip');
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        chips.forEach(function (c) { c.classList.remove('active'); });
+        chip.classList.add('active');
+      });
+    });
+  });
+
+  // Pre-select discipline if ?service=... is passed from Service cards
+  var params = new URLSearchParams(window.location.search);
+  var serviceParam = params.get('service');
+  if (serviceParam) {
+    var map = { brand: 'Brand Identity', engineering: 'Digital Engineering', design: 'Experience Design' };
+    var targetVal = map[serviceParam.toLowerCase()];
+    if (targetVal) {
+      var dGroup = document.getElementById('contactDisciplineChips');
+      if (dGroup) {
+        dGroup.querySelectorAll('.form-chip').forEach(function (c) {
+          c.classList.toggle('active', c.getAttribute('data-val') === targetVal);
+        });
+      }
+    }
+  }
+
+  // Interactive Inquiry Form Submission
+  var form = document.getElementById('contactInquiryForm');
+  var successCard = document.getElementById('contactSuccessCard');
+  var resetBtn = document.getElementById('contactResetBtn');
+  var successMsg = document.getElementById('contactSuccessMsg');
+
+  if (form && successCard) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var nameInp = document.getElementById('inquiryName');
+      var emailInp = document.getElementById('inquiryEmail');
+      var briefInp = document.getElementById('inquiryBrief');
+      var valid = true;
+
+      [nameInp, emailInp, briefInp].forEach(function (inp) {
+        if (!inp) return;
+        inp.classList.remove('has-error');
+        if (!inp.value.trim() || (inp.type === 'email' && inp.value.indexOf('@') === -1)) {
+          inp.classList.add('has-error');
+          valid = false;
+        }
+      });
+
+      if (!valid) return;
+
+      var activeDisc = document.querySelector('#contactDisciplineChips .form-chip.active');
+      var activeTier = document.querySelector('#contactBudgetChips .form-chip.active');
+      var discText = activeDisc ? activeDisc.getAttribute('data-val') : 'Creative Partnership';
+      var tierText = activeTier ? activeTier.getAttribute('data-val') : 'Custom Scope';
+
+      if (successMsg) {
+        successMsg.textContent = 'Thank you, ' + nameInp.value.trim() + '. Your ' + discText + ' brief (' + tierText + ') has been logged in our studio queue. A partner will contact ' + emailInp.value.trim() + ' within 24 hours.';
+      }
+
+      form.hidden = true;
+      successCard.hidden = false;
+    });
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function () {
+        form.reset();
+        successCard.hidden = true;
+        form.hidden = false;
+      });
+    }
+  }
+}
+
+
+/* ============================================================
+   30. UI KIT TOKEN COPY & DEMO INTERACTIONS (ui-kit.html)
+   ============================================================ */
+function initUiKitStudio() {
+  var toast = document.getElementById('uikitToast');
+  var copyTriggers = document.querySelectorAll('[data-copy]');
+  var toastTimer = null;
+
+  if (copyTriggers.length && toast) {
+    copyTriggers.forEach(function (el) {
+      el.addEventListener('click', function () {
+        var val = el.getAttribute('data-copy');
+        if (!val) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(val).catch(function () {});
+        }
+        toast.textContent = 'Copied ' + val;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove('show');
+        }, 2000);
+      });
+    });
+  }
+
+  var soundDemo = document.getElementById('uikitSoundDemo');
+  if (soundDemo) {
+    soundDemo.addEventListener('click', function () {
+      var muted = soundDemo.classList.toggle('is-muted');
+      var icon = soundDemo.querySelector('span:first-child');
+      if (icon) icon.textContent = muted ? '🔈' : '🔊';
+    });
+  }
+
+  // Scope tier demo switcher
+  var planDemo = document.getElementById('uikitPlanDemo');
+  var planPrice = document.getElementById('uikitPlanPrice');
+  var planTime = document.getElementById('uikitPlanTime');
+  if (planDemo && planPrice && planTime) {
+    var pBtns = planDemo.querySelectorAll('.form-chip');
+    pBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        pBtns.forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        planPrice.textContent = btn.getAttribute('data-tier') || '$35k';
+        planTime.textContent = 'Timeline: ' + (btn.getAttribute('data-days') || '4–6 Weeks');
+      });
+    });
+  }
+
+  // Clap counter demo
+  var clapDemo = document.getElementById('uikitClapDemo');
+  var clapNum = document.getElementById('uikitClapNum');
+  if (clapDemo && clapNum) {
+    var cnt = 348;
+    clapDemo.addEventListener('click', function () {
+      cnt++;
+      clapNum.textContent = cnt;
+    });
+  }
+}

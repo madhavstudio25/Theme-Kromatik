@@ -262,49 +262,60 @@ pre code { background: none; padding: 0; color: inherit; }
     <!-- Main Content -->
     <main class="doc-content">
       <header class="doc-header" id="intro">
-        <div class="doc-kicker">Buyer Documentation • Version 1.0.0</div>
+        <div class="doc-kicker">Buyer Documentation • Version 1.1.0</div>
         <h1>Kromatik Digital Atelier</h1>
-        <p class="doc-intro">A premier, award-winning HTML template crafted for creative agencies, design studios, digital ateliers and technology innovators.</p>
+        <p class="doc-intro">A premier, award-winning multi-page HTML5 template crafted for creative agencies, design studios, digital ateliers and technology innovators.</p>
       </header>
 
       <!-- Section: Installation -->
       <section class="doc-section" id="install">
         <h2 data-num="01.">Installation & Quick Start</h2>
-        <p>Kromatik is built with pure, modern HTML5, CSS3 and Vanilla JavaScript. It requires no complicated node build steps, package managers or database connections to run.</p>
+        <p>Kromatik is built with pure, modern HTML5, CSS3 and Vanilla JavaScript. It requires zero complicated framework configuration, yet includes an optional <code>package.json</code> for instant local development previews.</p>
         <div class="callout">
-          <p><strong>Offline Ready:</strong> All vendor JavaScript libraries (GSAP 3, ScrollTrigger, Lenis) are bundled locally in <code>Template/assets/js/vendor/</code>. The site will function directly off your local disk or any web server without external CDN dependencies.</p>
+          <p><strong>Offline Ready:</strong> All vendor JavaScript libraries (GSAP 3, ScrollTrigger, Lenis) are bundled locally in <code>Template/assets/js/vendor/</code>. The site functions directly off local disk or any static server with zero external CDN dependencies.</p>
         </div>
-        <h3>Deploying to a Server</h3>
+        <h3>Option A: Local Dev Server via NPM (Recommended)</h3>
+        <pre><code># Launch instant local preview on http://localhost:3000
+npm run dev</code></pre>
+        <h3>Option B: Direct Deployment to Any Static Host</h3>
         <ol>
           <li>Extract the submission zip package.</li>
           <li>Locate the <code>Template/</code> directory.</li>
-          <li>Upload the contents of <code>Template/</code> to your web host (Apache, Nginx, Vercel, Netlify, Cloudflare Pages, or cPanel) via FTP or git.</li>
-          <li>Point your browser to your domain or open <code>index.html</code> directly in Chrome, Firefox, Safari or Edge.</li>
+          <li>Upload the contents of <code>Template/</code> to your web host (Vercel, Netlify, Cloudflare Pages, Apache, Nginx, or cPanel) via FTP or Git.</li>
+          <li>Point your browser to your domain or open <code>Template/index.html</code> directly in Chrome, Firefox, Safari or Edge.</li>
         </ol>
       </section>
 
       <!-- Section: File Structure -->
       <section class="doc-section" id="structure">
         <h2 data-num="02.">File & Folder Structure</h2>
-        <p>The package follows UI8's structured organization standard:</p>
-        <pre><code>Kromatik_v1.0.0/
+        <p>The package follows marketplace structure standards with a 10-page commercial architecture:</p>
+        <pre><code>Kromatik_v1.1.0/
 ├── Documentation/
-│   └── index.html               # Buyer documentation (this guide)
+│   ├── index.html               # Buyer documentation (this guide)
+│   └── assets/                  # Docs stylesheets &amp; favicon
 ├── Licenses/
-│   └── CREDITS.md               # Full third-party licenses & asset sources
-├── Template/                    # Production-ready site files
-│   ├── index.html               # Primary atelier showcase page
-│   ├── journal.html             # "Thoughts & Perspectives" editorial archive
-│   ├── article.html             # Deep-dive editorial story & essay page
+│   └── CREDITS.md               # Full third-party licenses &amp; asset sources
+├── Template/                    # Production-ready 10-page website
+│   ├── index.html               # Primary atelier showcase with Hero CTAs &amp; linked cards
+│   ├── about.html               # Studio philosophy, metrics &amp; partner leadership
+│   ├── services.html            # Disciplines, deliverables &amp; engagement models
+│   ├── works.html               # Filterable Selected Works archive (06 commissions)
+│   ├── case-study.html          # Dynamic Case Study detail &amp; Design Tokens showcase
+│   ├── ui-kit.html              # Living UI Kit, color/type tokens &amp; component variants
+│   ├── journal.html             # "Thoughts &amp; Perspectives" editorial archive
+│   ├── article.html             # Deep-dive editorial essay with reading progress bar
+│   ├── contact.html             # Studio brief inquiry form &amp; live world clocks
 │   ├── 404.html                 # Custom brand-aligned 404 error page
 │   ├── favicon.svg              # Geometric brand favicon
 │   └── assets/
 │       ├── css/
-│       │   └── style.css        # Complete CSS with Table of Contents & tokens
+│       │   └── style.css        # Modular CSS with Table of Contents &amp; :root tokens
 │       ├── js/
-│       │   ├── main.js          # Interactive JavaScript controller
+│       │   ├── main.js          # Interactive controller, cursor, audio &amp; page loaders
 │       │   └── vendor/          # Local offline copies of GSAP, ScrollTrigger, Lenis
-│       └── images/              # Converted WebP photography & JPG fallbacks
+│       └── images/              # Optimized WebP photography &amp; compressed JPG fallbacks
+├── package.json                 # Developer DX scripts (npm run dev / preview)
 └── README.md                    # Package release summary</code></pre>
       </section>
 
@@ -393,13 +404,16 @@ pre code { background: none; padding: 0; color: inherit; }
 
       <!-- Section: Components -->
       <section class="doc-section" id="components">
-        <h2 data-num="08.">Interactive Widgets</h2>
-        <p>Kromatik includes several bespoke interactive modules:</p>
+        <h2 data-num="08.">Interactive Widgets &amp; Dynamic Flows</h2>
+        <p>Kromatik includes several bespoke interactive modules in <code>assets/js/main.js</code>:</p>
         <ul>
-          <li><strong>Interactive Dot Field Canvas:</strong> Dynamic cursor-interactive particle matrix in the hero header.</li>
-          <li><strong>Initiative Scope Planner:</strong> Client project estimator with interactive tier pills and live budget calculations.</li>
-          <li><strong>Kinetic Custom Cursor:</strong> Dual-ring cursor tracker that morphs when hovering cards, video badges and action buttons.</li>
-          <li><strong>Accolades Thumbnail Hover:</strong> Floating project preview follower that tracks cursor coordinates over award titles.</li>
+          <li><strong>Optical Inverting Lens Cursor (<code>initCustomCursor</code>):</strong> GPU-composited <code>mix-blend-mode: difference</code> cursor that automatically inverts across dark forest, alabaster cream, and acid yellow surfaces, expanding into a badge pill on <code>[data-cur]</code> elements.</li>
+          <li><strong>Dynamic Case Study Loader (<code>case-study.html?project=...</code>):</strong> Hydrates hero visuals, metrics, tech stack chips, and next-project navigation dynamically for all 6 commissions (<code>aether</code>, <code>nexus</code>, <code>volt</code>, <code>biennale</code>, <code>lumen</code>, <code>kaizen</code>).</li>
+          <li><strong>Works Archive Discipline Filter (<code>works.html</code>):</strong> Category filter bar smoothly toggling commission cards with live result counts.</li>
+          <li><strong>Studio Brief Dispatch &amp; Live Clocks (<code>contact.html</code>):</strong> Real-time Zürich/Tokyo/New York timezones, URL parameter service pre-selection (<code>?service=brand|engineering|design</code>), and validated confirmation receipt state.</li>
+          <li><strong>Interactive Dot Field Canvas:</strong> Dynamic cursor-reactive particle matrix in the hero header.</li>
+          <li><strong>Initiative Scope Planner:</strong> Client project estimator with interactive tier pills feeding directly into brief initialization.</li>
+          <li><strong>Accolades Thumbnail Hover:</strong> Linked award rows with floating project preview follower tracking cursor coordinates.</li>
         </ul>
       </section>
 
@@ -449,15 +463,20 @@ pre code { background: none; padding: 0; color: inherit; }
       <!-- Section: Changelog -->
       <section class="doc-section" id="changelog">
         <h2 data-num="10.">Changelog</h2>
-        <p><strong>Version 1.0.0 — November 2026</strong></p>
+        <p><strong>Version 1.1.0 — UI8 Full Multi-Page Release</strong></p>
         <ul>
-          <li>Initial release on UI8.</li>
-          <li>Comprehensive multi-page architecture: Home (`index.html`), Journal Archive (`journal.html`), Deep-Dive Article (`article.html`), and custom Error (`404.html`).</li>
-          <li>Editorial deep-dive features: dynamic reading progress bar, drop caps, pull quotes, category filters, and newsletter subscription.</li>
+          <li>Added 3 full inner routes completing the agency ecosystem: Selected Works Archive (<code>works.html</code>), Dynamic Case Study Detail (<code>case-study.html</code>), and Studio Brief Dispatch (<code>contact.html</code>).</li>
+          <li>Upgraded all Hero CTAs, 3 Service cards, 6 Selected Work cards, and 6 Accolade rows into functional cross-linked destinations.</li>
+          <li>Upgraded cursor engine to a GPU-composited <code>mix-blend-mode: difference</code> Inverting Lens for universal contrast.</li>
+          <li>Added root <code>package.json</code> with instant <code>npm run dev</code> / <code>npm run preview</code> scripts.</li>
+          <li>Compressed heavy JPG fallbacks under 300KB while keeping the full WebP showcase suite intact.</li>
+        </ul>
+        <p><strong>Version 1.0.0 — Initial Release</strong></p>
+        <ul>
+          <li>Initial release featuring Home (<code>index.html</code>), Journal Archive (<code>journal.html</code>), Deep-Dive Article (<code>article.html</code>), and custom Error (<code>404.html</code>).</li>
+          <li>Editorial features: reading progress bar, drop caps, pull quotes, category filters, and newsletter signup.</li>
           <li>Full responsive adaptation for Desktop (1440px+), Tablet (768px-1024px) and Mobile (360px-480px).</li>
-          <li>Web Audio API sound engine with toggle controls.</li>
-          <li>Complete WebP image suite with 80% compression reduction.</li>
-          <li>Offline vendor script bundle and modular CSS/JS architecture.</li>
+          <li>Web Audio API sound engine with toggle controls and offline vendor bundle.</li>
         </ul>
       </section>
 

@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<!-- image strategy: picture+webp -->
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#142016" id="theme-color-meta">
+  <title>About Studio &amp; Leadership — Kromatik Digital Atelier</title>
+  <meta name="description"
+    content="Meet the directors, creative engineers, and founding philosophy behind Kromatik Digital Atelier across Zürich, Tokyo, and New York.">
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="preload" as="image" href="assets/images/team-hero.webp" type="image/webp" fetchpriority="high">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/vendor/gsap.min.js"></script>
+  <script src="assets/js/vendor/ScrollTrigger.min.js"></script>
+  <script src="assets/js/vendor/lenis.min.js"></script>
+</head>
+
+<body class="theme-dark">
+  <div class="fx-bg-layer" id="fxBgLayer" aria-hidden="true"></div>
+  <div class="scroll-progress-line" id="scrollProgressLine"></div>
+  <!-- Custom Cursor Follower -->
+  <div class="cux-layer" id="cux-layer" aria-hidden="true">
+    <div class="cux-dot" id="cux-dot"></div>
+    <div class="cux-ring" id="cux-ring">
+      <span class="cux-label" id="cux-label"></span>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       1. Header Navigation
+       ============================================================ -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo hd-brand" aria-label="Kromatik home">
+        <span class="hd-mark" aria-hidden="true"></span>
+        <span>Kromatik<span class="dot">.</span></span>
+      </a>
+
+      <nav class="nav-links" id="hdNav" aria-label="Main Navigation">
+        <span class="hd-pill" id="hdPill" aria-hidden="true"></span>
+        <a href="about.html" class="active" aria-current="page"><span class="rl"><span>About</span><span aria-hidden="true">About</span></span></a>
+        <a href="services.html"><span class="rl"><span>Services</span><span aria-hidden="true">Services</span></span></a>
+        <a href="works.html"><span class="rl"><span>Works</span><span aria-hidden="true">Works</span></span></a>
+        <a href="index.html#accolades" data-sec="accolades"><span class="rl"><span>Awards</span><span aria-hidden="true">Awards</span></span></a>
+        <a href="journal.html"><span class="rl"><span>Journal</span><span aria-hidden="true">Journal</span></span></a>
+        <a href="contact.html"><span class="rl"><span>Contact</span><span aria-hidden="true">Contact</span></span></a>
+      </nav>
+
+      <div class="hd-right">
+        <a href="contact.html" class="header-cta-btn">
+          <span class="rl"><span>LET'S TALK</span><span aria-hidden="true">LET'S TALK</span></span>
+          <i class="hd-arrow"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17" /></svg></i>
+        </a>
+        <button class="hd-menu" id="hdMenu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menuOverlay">
+          <svg class="hd-ring" viewBox="0 0 50 50" aria-hidden="true">
+            <circle id="hdRing" cx="25" cy="25" r="24" />
+          </svg>
+          <span class="ln l1"></span><span class="ln l2"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="menu-overlay" id="menuOverlay" data-lenis-prevent role="dialog" aria-modal="true" aria-label="Site menu">
+    <div class="container mo-inner">
+      <nav class="mo-list" aria-label="Full menu">
+        <a href="index.html"><span class="mo-n">01</span><span class="mo-mask"><span class="mo-in">Home</span></span></a>
+        <a href="about.html"><span class="mo-n">02</span><span class="mo-mask"><span class="mo-in">About Studio</span></span></a>
+        <a href="services.html"><span class="mo-n">03</span><span class="mo-mask"><span class="mo-in">Services</span></span></a>
+        <a href="works.html"><span class="mo-n">04</span><span class="mo-mask"><span class="mo-in">Selected Works</span></span></a>
+        <a href="case-study.html"><span class="mo-n">05</span><span class="mo-mask"><span class="mo-in">Case Studies</span></span></a>
+        <a href="ui-kit.html"><span class="mo-n">★</span><span class="mo-mask"><span class="mo-in">UI Kit</span></span></a>
+        <a href="journal.html"><span class="mo-n">06</span><span class="mo-mask"><span class="mo-in">Journal</span></span></a>
+        <a href="contact.html"><span class="mo-n">07</span><span class="mo-mask"><span class="mo-in">Contact</span></span></a>
+      </nav>
+      <div class="mo-meta">
+        <div class="mo-fade mo-lbl">AUDIO ATMOSPHERE</div>
+        <button class="mo-fade mo-sound-btn is-muted" id="menuSoundToggle" type="button" aria-label="Toggle Sound">
+          <span id="menuSoundIcon">🔈</span>
+          <span id="menuSoundLabel">SOUND: OFF</span>
+          <span class="mo-sound-switch"><span class="mo-sound-knob"></span></span>
+        </button>
+        <div class="mo-fade mo-lbl">GET IN TOUCH</div>
+        <a class="mo-fade mo-mail" href="mailto:hello@kromatik.studio">hello@kromatik.studio</a>
+        <div class="mo-fade mo-lbl">ELSEWHERE</div>
+        <div class="mo-fade mo-soc"><a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a><a href="https://dribbble.com" target="_blank" rel="noopener">Dribbble</a><a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a></div>
+        <div class="mo-fade mo-lbl">Z&Uuml;RICH &middot; TOKYO &middot; NEW YORK</div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- ============================================================
+         STUDIO HERO & STATS
+         ============================================================ -->
+    <section class="page-hero-section" data-bgcolor="#142016" data-textcolor="#FFFFFF">
+      <div class="container">
+        <div class="pill-kicker on-dark">ATELIER MANIFESTO // EST. 2019</div>
+        <h1 class="page-hero-h1">WHERE SWISS RIGOR<br>MEETS <em>KINETIC</em> ART</h1>
+        <p class="page-hero-lead">
+          Founded between Zürich and Tokyo, Kromatik is an independent design and creative engineering studio crafting high-precision digital platforms, custom shaders, and living brand systems for ambitious leaders.
+        </p>
+
+        <div class="about-stat-strip">
+          <div class="about-stat-box">
+            <div class="about-stat-val">120+</div>
+            <div class="about-stat-lbl">Global Digital Releases</div>
+          </div>
+          <div class="about-stat-box">
+            <div class="about-stat-val">38+</div>
+            <div class="about-stat-lbl">Awwwards &amp; FWA Honors</div>
+          </div>
+          <div class="about-stat-box">
+            <div class="about-stat-val">03</div>
+            <div class="about-stat-lbl">International Studios</div>
+          </div>
+          <div class="about-stat-box">
+            <div class="about-stat-val">99%</div>
+            <div class="about-stat-lbl">Partner Retention Rate</div>
+          </div>
+        </div>
+
+        <div class="cs-hero-plate">
+          <picture>
+            <source srcset="assets/images/team-hero.webp" type="image/webp">
+            <img src="assets/images/team-hero.jpg" alt="Kromatik Creative Studio Team Collaboration" width="1600" height="900" decoding="async" fetchpriority="high">
+          </picture>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CREAM EDITORIAL PRINCIPLES
+         ============================================================ -->
+    <section class="about-principles-section" data-bgcolor="#F6F4ED" data-textcolor="#141714">
+      <div class="container">
+        <div class="about-principles-head">
+          <div class="pill-kicker on-cream">CORE METHODOLOGY</div>
+          <h2 class="about-principles-h2">Four principles governing every single pixel and frame</h2>
+        </div>
+
+        <div class="principles-grid">
+          <div class="principle-card">
+            <span class="principle-num">01</span>
+            <h3 class="principle-title">Tactile Physics Over Static Polish</h3>
+            <p class="principle-desc">Software should feel weighty and physical. Every scroll interaction, spring transition, and Web Audio pulse is calibrated so interfaces respond like finely machined instruments.</p>
+          </div>
+          <div class="principle-card">
+            <span class="principle-num">02</span>
+            <h3 class="principle-title">Systemic Token Architecture</h3>
+            <p class="principle-desc">Design is inseparable from code. We deliver unified semantic design tokens spanning typography, motion curves, and color atmospheres so product teams scale effortlessly.</p>
+          </div>
+          <div class="principle-card">
+            <span class="principle-num">03</span>
+            <h3 class="principle-title">Obsessive 60fps Craft</h3>
+            <p class="principle-desc">Visual ambition means nothing if frames drop. We architect GPU-composited animations, lightweight WebP media suites, and zero-bloat JavaScript pipelines.</p>
+          </div>
+          <div class="principle-card">
+            <span class="principle-num">04</span>
+            <h3 class="principle-title">Senior-Only Partnership</h3>
+            <p class="principle-desc">No junior handoffs or bloated account layers. Every partner client collaborates directly with our founding principals and principal creative technologists.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         LEADERSHIP & DISCIPLINE DIRECTORS
+         ============================================================ -->
+    <section class="about-team-section" data-bgcolor="#1B2B1E" data-textcolor="#FFFFFF">
+      <div class="container">
+        <div class="works-header">
+          <div>
+            <div class="pill-kicker on-dark">PARTNER LEADERSHIP</div>
+            <h2 class="works-h2">DIRECTORS &amp; ARCHITECTS</h2>
+          </div>
+          <a href="contact.html" class="rail-badge-pill rail-badge-link">WORK WITH OUR TEAM ↗</a>
+        </div>
+
+        <div class="team-showcase-grid">
+          <div class="team-profile-card">
+            <div class="team-profile-img">
+              <picture>
+                <source srcset="assets/images/team-elena.webp" type="image/webp">
+                <img src="assets/images/team-elena.jpg" alt="Elena Vance — Managing Partner & Executive Creative Director" width="600" height="750" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <div class="team-profile-meta">
+              <div class="team-profile-role">MANAGING PARTNER // ECD</div>
+              <h3 class="team-profile-name">Elena Vance</h3>
+              <p class="team-profile-bio">Former design director in Zürich shaping visual identity systems for European horology and cultural institutions.</p>
+            </div>
+          </div>
+
+          <div class="team-profile-card">
+            <div class="team-profile-img">
+              <picture>
+                <source srcset="assets/images/team-marcus.webp" type="image/webp">
+                <img src="assets/images/team-marcus.jpg" alt="Marcus Thorne — Head of Creative Engineering" width="600" height="750" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <div class="team-profile-meta">
+              <div class="team-profile-role">PARTNER // CREATIVE TECH</div>
+              <h3 class="team-profile-name">Marcus Thorne</h3>
+              <p class="team-profile-bio">Real-time graphics architect specializing in WebGL shaders, hardware audio synthesis, and high-frequency UI physics.</p>
+            </div>
+          </div>
+
+          <div class="team-profile-card">
+            <div class="team-profile-img">
+              <picture>
+                <source srcset="assets/images/team-naoko.webp" type="image/webp">
+                <img src="assets/images/team-naoko.jpg" alt="Naoko Takahashi — Director of Spatial Systems" width="600" height="750" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <div class="team-profile-meta">
+              <div class="team-profile-role">DIRECTOR // TOKYO ATELIER</div>
+              <h3 class="team-profile-name">Naoko Takahashi</h3>
+              <p class="team-profile-bio">Typographic designer and spatial experience lead bridging brutalist Tokyo editorial design with interactive motion.</p>
+            </div>
+          </div>
+
+          <div class="team-profile-card">
+            <div class="team-profile-img">
+              <picture>
+                <source srcset="assets/images/team-julian.webp" type="image/webp">
+                <img src="assets/images/team-julian.jpg" alt="Julian Mercer — Principal Product Strategist" width="600" height="750" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <div class="team-profile-meta">
+              <div class="team-profile-role">PRINCIPAL // STRATEGY &amp; NY</div>
+              <h3 class="team-profile-name">Julian Mercer</h3>
+              <p class="team-profile-bio">Leads venture positioning, conversion architecture, and enterprise platform launches across our New York studio.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         GLOBAL STUDIOS STRIP
+         ============================================================ -->
+    <section class="about-studios-section" data-bgcolor="#142016" data-textcolor="#FFFFFF">
+      <div class="container">
+        <div class="works-bottom-callout">
+          <div>
+            <div class="pill-kicker on-dark">Z&Uuml;RICH &middot; TOKYO &middot; NEW YORK</div>
+            <h2 class="works-callout-h2">Exploring a new brand system or flagship digital platform?</h2>
+          </div>
+          <div class="hero-cta-group" style="margin-top: 0;">
+            <a href="services.html" class="hero-cta-secondary">EXPLORE DISCIPLINES</a>
+            <a href="contact.html" class="hero-cta-primary">START A BRIEF ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer" id="contact" data-bgcolor="#0E1610" data-textcolor="#FFFFFF">
+      <div class="container ft-inner">
+        <div class="footer-cta-box ft-cta">
+          <div class="pill-kicker on-dark">START A CONVERSATION</div>
+          <h2 class="footer-cta-h2 ft-title">
+            <span class="ft-line"><span class="ft-line-in">LET'S BUILD SOMETHING</span></span>
+            <span class="ft-line"><span class="ft-line-in">UNFORGETTABLE <em>TOGETHER</em></span></span>
+          </h2>
+          <div class="ft-btnwrap">
+            <a href="mailto:hello@kromatik.studio" class="footer-email-btn" data-cur="EMAIL">
+              <svg viewBox="0 0 24 24">
+                <path d="M7 17L17 7M17 7H7M17 7V17" />
+              </svg>
+              <span>hello@kromatik.studio</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="ft-grid">
+          <div class="ft-col">
+            <div class="ft-h">STUDIO</div>
+            <a href="about.html">About</a>
+            <a href="index.html#process">Process</a>
+            <a href="index.html#atelier">Atelier</a>
+            <a href="contact.html">Contact</a>
+          </div>
+          <div class="ft-col">
+            <div class="ft-h">WORK</div>
+            <a href="services.html">Services</a>
+            <a href="works.html">Selected Works</a>
+            <a href="case-study.html">Case Studies</a>
+            <a href="index.html#accolades">Awards</a>
+            <a href="journal.html">Journal</a>
+            <a href="ui-kit.html">UI Kit &amp; Tokens</a>
+          </div>
+          <div class="ft-col">
+            <div class="ft-h">SOCIAL</div>
+            <a href="https://instagram.com" target="_blank" rel="noopener">Instagram &#8599;</a>
+            <a href="https://dribbble.com" target="_blank" rel="noopener">Dribbble &#8599;</a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn &#8599;</a>
+            <a href="https://behance.net" target="_blank" rel="noopener">Behance &#8599;</a>
+          </div>
+          <div class="ft-col">
+            <div class="ft-h">OFFICES</div><span>Z&uuml;rich</span><span>Tokyo</span><span>New York</span>
+          </div>
+        </div>
+
+        <div class="ft-wordmark" id="ftWordmark" aria-label="Kromatik">
+          <span class="ft-char-wrap"><span class="ft-char">K</span></span>
+          <span class="ft-char-wrap"><span class="ft-char">R</span></span>
+          <span class="ft-char-wrap"><span class="ft-char">O</span></span>
+          <span class="ft-char-wrap"><span class="ft-char">M</span></span>
+          <span class="ft-char-wrap"><span class="ft-char">A</span></span>
+          <span class="ft-char-wrap"><span class="ft-char">T</span></span>
+          <span class="ft-char-wrap"><span class="ft-char">I</span></span>
+          <span class="ft-char-wrap"><span class="ft-char">K</span></span>
+        </div>
+
+        <div class="footer-bottom-strip">
+          <div class="brand-logo brand-logo-compact">Kromatik<span class="dot">.</span></div>
+          <div>&copy; 2026 Kromatik Studio. All rights reserved.</div>
+          <button class="ft-top" id="ftTop" type="button">BACK TO TOP &#8593;</button>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script src="assets/js/main.js"></script>
+</body>
+
+</html>

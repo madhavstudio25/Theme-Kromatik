@@ -5,6 +5,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F6F4ED" id="theme-color-meta">
   <title>Journal & Perspectives — Kromatik Digital Innovation Studio</title>
   <meta name="description"
     content="Thoughts, design engineering essays and strategic perspectives on spatial interfaces, brand kinetics, and artificial intelligence from the Kromatik Atelier.">
@@ -23,6 +24,8 @@
 
 
 <body class="theme-light">
+  <div class="fx-bg-layer" id="fxBgLayer" aria-hidden="true"></div>
+  <div class="scroll-progress-line" id="scrollProgressLine"></div>
   <!-- Custom Cursor Follower -->
   <div class="cux-layer" id="cux-layer" aria-hidden="true">
     <div class="cux-dot" id="cux-dot"></div>
@@ -45,11 +48,11 @@
 
       <nav class="nav-links" id="hdNav" aria-label="Main Navigation">
         <span class="hd-pill" id="hdPill" aria-hidden="true"></span>
-        <a href="index.html#about" data-sec="about"><span class="rl"><span>About</span><span
+        <a href="about.html" data-sec="about"><span class="rl"><span>About</span><span
               aria-hidden="true">About</span></span></a>
-        <a href="index.html#services" data-sec="services"><span class="rl"><span>Services</span><span
+        <a href="services.html" data-sec="services"><span class="rl"><span>Services</span><span
               aria-hidden="true">Services</span></span></a>
-        <a href="index.html#works" data-sec="works"><span class="rl"><span>Works</span><span
+        <a href="works.html" data-sec="works"><span class="rl"><span>Works</span><span
               aria-hidden="true">Works</span></span></a>
         <a href="index.html#accolades" data-sec="accolades"><span class="rl"><span>Awards</span><span
               aria-hidden="true">Awards</span></span></a>
@@ -60,7 +63,7 @@
       </nav>
 
       <div class="hd-right">
-        <a href="index.html#contact" class="header-cta-btn">
+        <a href="contact.html" class="header-cta-btn">
           <span class="rl"><span>LET'S TALK</span><span aria-hidden="true">LET'S TALK</span></span>
           <i class="hd-arrow"><svg viewBox="0 0 24 24">
               <path d="M7 17L17 7M17 7H7M17 7V17" />
@@ -98,6 +101,7 @@
               class="mo-in">Atelier</span></span></a>
         <a href="index.html#testimonials"><span class="mo-n">09</span><span class="mo-mask"><span
               class="mo-in">Voices</span></span></a>
+        <a href="ui-kit.html"><span class="mo-n">★</span><span class="mo-mask"><span class="mo-in">UI Kit</span></span></a>
         <a href="journal.html"><span class="mo-n">10</span><span class="mo-mask"><span
               class="mo-in">Journal</span></span></a>
         <a href="index.html#faq"><span class="mo-n">11</span><span class="mo-mask"><span
@@ -131,7 +135,7 @@
          Editorial archive header, category filters and featured plate.
          Editing hint: update article titles, tags, and cover images.
          ============================================================ -->
-    <section class="journal-archive-section">
+    <section class="journal-archive-section" data-bgcolor="#F6F4ED" data-textcolor="#141714">
       <div class="container">
         <!-- Hero Header -->
         <div class="journal-hero-header">
@@ -560,62 +564,71 @@
        Studio contact details, local time clocks, and copyright.
        Editing hint: update social links, emails, and address.
        ============================================================ -->
-  <footer class="site-footer" id="contact" data-bgcolor="#0E1610" data-textcolor="#FFFFFF">
-    <div class="container ft-inner">
-      <div class="footer-cta-box ft-cta">
-        <div class="pill-kicker on-dark">START A CONVERSATION</div>
-        <h2 class="footer-cta-h2 ft-title">
-          <span class="ft-line"><span class="ft-line-in">LET'S BUILD SOMETHING</span></span>
-          <span class="ft-line"><span class="ft-line-in">UNFORGETTABLE <em>TOGETHER</em></span></span>
-        </h2>
-        <div class="ft-btnwrap">
-          <a href="mailto:hello@kromatik.studio" class="footer-email-btn" data-cur="EMAIL">
-            <svg viewBox="0 0 24 24">
-              <path d="M7 17L17 7M17 7H7M17 7V17" />
-            </svg>
-            <span>hello@kromatik.studio</span>
-          </a>
+    <footer class="site-footer" id="contact" data-bgcolor="#0E1610" data-textcolor="#FFFFFF">
+      <div class="container ft-inner">
+        <div class="footer-cta-box ft-cta">
+          <div class="pill-kicker on-dark">START A CONVERSATION</div>
+          <h2 class="footer-cta-h2 ft-title">
+            <span class="ft-line"><span class="ft-line-in">LET'S BUILD SOMETHING</span></span>
+            <span class="ft-line"><span class="ft-line-in">UNFORGETTABLE <em>TOGETHER</em></span></span>
+          </h2>
+          <div class="ft-btnwrap">
+            <a href="mailto:hello@kromatik.studio" class="footer-email-btn" data-cur="EMAIL">
+              <svg viewBox="0 0 24 24">
+                <path d="M7 17L17 7M17 7H7M17 7V17" />
+              </svg>
+              <span>hello@kromatik.studio</span>
+            </a>
+          </div>
         </div>
-      </div>
 
-      <div class="ft-grid">
-        <div class="ft-col">
-          <div class="ft-h">STUDIO</div><a href="index.html#about">About</a><a href="index.html#process">Process</a><a
-            href="index.html#atelier">Atelier</a><a href="index.html#testimonials">Voices</a>
+        <div class="ft-grid">
+          <div class="ft-col">
+            <div class="ft-h">STUDIO</div>
+            <a href="about.html">About</a>
+            <a href="index.html#process">Process</a>
+            <a href="index.html#atelier">Atelier</a>
+            <a href="contact.html">Contact</a>
+          </div>
+          <div class="ft-col">
+            <div class="ft-h">WORK</div>
+            <a href="services.html">Services</a>
+            <a href="works.html">Selected Works</a>
+            <a href="case-study.html">Case Studies</a>
+            <a href="index.html#accolades">Awards</a>
+            <a href="journal.html">Journal</a>
+            <a href="ui-kit.html">UI Kit &amp; Tokens</a>
+          </div>
+          <div class="ft-col">
+            <div class="ft-h">SOCIAL</div>
+            <a href="https://instagram.com" target="_blank" rel="noopener">Instagram &#8599;</a>
+            <a href="https://dribbble.com" target="_blank" rel="noopener">Dribbble &#8599;</a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn &#8599;</a>
+            <a href="https://behance.net" target="_blank" rel="noopener">Behance &#8599;</a>
+          </div>
+          <div class="ft-col">
+            <div class="ft-h">OFFICES</div><span>Z&uuml;rich</span><span>Tokyo</span><span>New York</span>
+          </div>
         </div>
-        <div class="ft-col">
-          <div class="ft-h">WORK</div><a href="index.html#services">Services</a><a href="index.html#works">Selected
-            Works</a><a href="index.html#accolades">Awards</a><a href="journal.html">Journal</a>
-        </div>
-        <div class="ft-col">
-          <div class="ft-h">SOCIAL</div><a href="https://instagram.com" target="_blank" rel="noopener">Instagram
-            &#8599;</a><a href="https://dribbble.com" target="_blank" rel="noopener">Dribbble &#8599;</a><a
-            href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn &#8599;</a><a href="https://behance.net"
-            target="_blank" rel="noopener">Behance &#8599;</a>
-        </div>
-        <div class="ft-col">
-          <div class="ft-h">OFFICES</div><span>Z&uuml;rich</span><span>Tokyo</span><span>New York</span>
-        </div>
-      </div>
 
-      <div class="ft-wordmark" id="ftWordmark" aria-label="Kromatik">
-        <span class="ft-char-wrap"><span class="ft-char">K</span></span>
-        <span class="ft-char-wrap"><span class="ft-char">R</span></span>
-        <span class="ft-char-wrap"><span class="ft-char">O</span></span>
-        <span class="ft-char-wrap"><span class="ft-char">M</span></span>
-        <span class="ft-char-wrap"><span class="ft-char">A</span></span>
-        <span class="ft-char-wrap"><span class="ft-char">T</span></span>
-        <span class="ft-char-wrap"><span class="ft-char">I</span></span>
-        <span class="ft-char-wrap"><span class="ft-char">K</span></span>
-      </div>
+        <div class="ft-wordmark" id="ftWordmark" aria-label="Kromatik">
+          <span class="ft-char-wrap"><span class="ft-char">K</span></span>
+          <span class="ft-char-wrap"><span class="ft-char">R</span></span>
+          <span class="ft-char-wrap"><span class="ft-char">O</span></span>
+          <span class="ft-char-wrap"><span class="ft-char">M</span></span>
+          <span class="ft-char-wrap"><span class="ft-char">A</span></span>
+          <span class="ft-char-wrap"><span class="ft-char">T</span></span>
+          <span class="ft-char-wrap"><span class="ft-char">I</span></span>
+          <span class="ft-char-wrap"><span class="ft-char">K</span></span>
+        </div>
 
-      <div class="footer-bottom-strip">
-        <div class="brand-logo brand-logo-compact">Kromatik<span class="dot">.</span></div>
-        <div>&copy; 2026 Kromatik Studio. All rights reserved.</div>
-        <button class="ft-top" id="ftTop" type="button">BACK TO TOP &#8593;</button>
+        <div class="footer-bottom-strip">
+          <div class="brand-logo brand-logo-compact">Kromatik<span class="dot">.</span></div>
+          <div>&copy; 2026 Kromatik Studio. All rights reserved.</div>
+          <button class="ft-top" id="ftTop" type="button">BACK TO TOP &#8593;</button>
+        </div>
       </div>
-    </div>
-  </footer>
+    </footer>
 
   <script src="assets/js/main.js"></script>
 </body>

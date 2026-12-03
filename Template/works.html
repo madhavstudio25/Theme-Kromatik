@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<!-- image strategy: picture+webp -->
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#142016" id="theme-color-meta">
+  <title>Selected Works Archive — Kromatik Digital Innovation Studio</title>
+  <meta name="description"
+    content="Curated archive of award-winning WebGL configurators, spatial digital identities, design systems, and kinetic web platforms engineered by Kromatik.">
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="preload" as="image" href="assets/images/commission-1.webp" type="image/webp" fetchpriority="high">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/vendor/gsap.min.js"></script>
+  <script src="assets/js/vendor/ScrollTrigger.min.js"></script>
+  <script src="assets/js/vendor/lenis.min.js"></script>
+</head>
+
+<body class="theme-dark">
+  <div class="fx-bg-layer" id="fxBgLayer" aria-hidden="true"></div>
+  <div class="scroll-progress-line" id="scrollProgressLine"></div>
+  <!-- Custom Cursor Follower -->
+  <div class="cux-layer" id="cux-layer" aria-hidden="true">
+    <div class="cux-dot" id="cux-dot"></div>
+    <div class="cux-ring" id="cux-ring">
+      <span class="cux-label" id="cux-label"></span>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       1. Header Navigation
+       ============================================================ -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo hd-brand" aria-label="Kromatik home">
+        <span class="hd-mark" aria-hidden="true"></span>
+        <span>Kromatik<span class="dot">.</span></span>
+      </a>
+
+      <nav class="nav-links" id="hdNav" aria-label="Main Navigation">
+        <span class="hd-pill" id="hdPill" aria-hidden="true"></span>
+        <a href="index.html#about" data-sec="about"><span class="rl"><span>About</span><span aria-hidden="true">About</span></span></a>
+        <a href="index.html#services" data-sec="services"><span class="rl"><span>Services</span><span aria-hidden="true">Services</span></span></a>
+        <a href="works.html" class="active" aria-current="page"><span class="rl"><span>Works</span><span aria-hidden="true">Works</span></span></a>
+        <a href="index.html#accolades" data-sec="accolades"><span class="rl"><span>Awards</span><span aria-hidden="true">Awards</span></span></a>
+        <a href="journal.html"><span class="rl"><span>Journal</span><span aria-hidden="true">Journal</span></span></a>
+        <a href="contact.html"><span class="rl"><span>Contact</span><span aria-hidden="true">Contact</span></span></a>
+      </nav>
+
+      <div class="hd-right">
+        <a href="contact.html" class="header-cta-btn">
+          <span class="rl"><span>LET'S TALK</span><span aria-hidden="true">LET'S TALK</span></span>
+          <i class="hd-arrow"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17" /></svg></i>
+        </a>
+        <button class="hd-menu" id="hdMenu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menuOverlay">
+          <svg class="hd-ring" viewBox="0 0 50 50" aria-hidden="true">
+            <circle id="hdRing" cx="25" cy="25" r="24" />
+          </svg>
+          <span class="ln l1"></span><span class="ln l2"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="menu-overlay" id="menuOverlay" data-lenis-prevent role="dialog" aria-modal="true" aria-label="Site menu">
+    <div class="container mo-inner">
+      <nav class="mo-list" aria-label="Full menu">
+        <a href="index.html"><span class="mo-n">01</span><span class="mo-mask"><span class="mo-in">Home</span></span></a>
+        <a href="works.html"><span class="mo-n">02</span><span class="mo-mask"><span class="mo-in">Selected Works</span></span></a>
+        <a href="case-study.html"><span class="mo-n">03</span><span class="mo-mask"><span class="mo-in">Case Studies</span></span></a>
+        <a href="index.html#services"><span class="mo-n">04</span><span class="mo-mask"><span class="mo-in">Services</span></span></a>
+        <a href="index.html#capabilities"><span class="mo-n">05</span><span class="mo-mask"><span class="mo-in">Capabilities</span></span></a>
+        <a href="index.html#accolades"><span class="mo-n">06</span><span class="mo-mask"><span class="mo-in">Awards</span></span></a>
+        <a href="ui-kit.html"><span class="mo-n">★</span><span class="mo-mask"><span class="mo-in">UI Kit</span></span></a>
+        <a href="journal.html"><span class="mo-n">07</span><span class="mo-mask"><span class="mo-in">Journal</span></span></a>
+        <a href="contact.html"><span class="mo-n">08</span><span class="mo-mask"><span class="mo-in">Contact</span></span></a>
+      </nav>
+      <div class="mo-meta">
+        <div class="mo-fade mo-lbl">AUDIO ATMOSPHERE</div>
+        <button class="mo-fade mo-sound-btn is-muted" id="menuSoundToggle" type="button" aria-label="Toggle Sound">
+          <span id="menuSoundIcon">🔈</span>
+          <span id="menuSoundLabel">SOUND: OFF</span>
+          <span class="mo-sound-switch"><span class="mo-sound-knob"></span></span>
+        </button>
+        <div class="mo-fade mo-lbl">GET IN TOUCH</div>
+        <a class="mo-fade mo-mail" href="mailto:hello@kromatik.studio">hello@kromatik.studio</a>
+        <div class="mo-fade mo-lbl">ELSEWHERE</div>
+        <div class="mo-fade mo-soc"><a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a><a href="https://dribbble.com" target="_blank" rel="noopener">Dribbble</a><a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a></div>
+        <div class="mo-fade mo-lbl">Z&Uuml;RICH &middot; TOKYO &middot; NEW YORK</div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section class="works-archive-section" data-bgcolor="#142016" data-textcolor="#FFFFFF">
+      <div class="container">
+        <div class="works-archive-head">
+          <div class="pill-kicker on-dark">PORTFOLIO ARCHIVE // 2023–2026</div>
+          <h1 class="works-archive-h1">SELECTED <em>COMMISSIONS</em></h1>
+          <p class="works-archive-lead">
+            Six flagship digital platforms, WebGL configurators, and kinetic brand identities built in partnership with category-defining founders.
+          </p>
+
+          <div class="works-filter-bar" role="tablist" aria-label="Filter commissions by discipline">
+            <button class="works-filter-btn active" type="button" data-filter="all">ALL RELEASES (06)</button>
+            <button class="works-filter-btn" type="button" data-filter="webgl">3D &amp; WEBGL</button>
+            <button class="works-filter-btn" type="button" data-filter="brand">BRAND &amp; IDENTITY</button>
+            <button class="works-filter-btn" type="button" data-filter="spatial">SPATIAL &amp; AUDIO</button>
+          </div>
+          <div class="works-archive-count" id="worksArchiveCount">Showing 6 of 6 Case Studies</div>
+        </div>
+
+        <div class="works-archive-grid" id="worksArchiveGrid">
+          <!-- 01 -->
+          <a href="case-study.html?project=aether" class="work-card archive-work-card" data-category="webgl brand" data-cur="EXPLORE">
+            <div class="work-card-topbar">
+              <span class="work-num-pill">01 // KINETIC LUXURY</span>
+              <span class="work-award-badge">AWWWARDS SOTD</span>
+            </div>
+            <div class="work-image-frame">
+              <picture>
+                <source srcset="assets/images/commission-1.webp" type="image/webp">
+                <img src="assets/images/commission-1.jpg" alt="Aether Real-Time 3D WebGL Configurator" width="800" height="600" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <div class="work-info-block">
+              <div class="work-client-tag">AETHER HOROLOGY</div>
+              <h2 class="work-title">Interactive Timepiece Platform</h2>
+              <div class="work-tags-row">
+                <span class="work-tag">3D Configurator</span>
+                <span class="work-tag">Kinetic Brand</span>
+                <span class="work-tag">Creative Dev</span>
+              </div>
+            </div>
+          </a>
+
+          <!-- 02 -->
+          <a href="case-study.html?project=nexus" class="work-card archive-work-card" data-category="brand" data-cur="EXPLORE">
+            <div class="work-card-topbar">
+              <span class="work-num-pill">02 // AI DATA CORE</span>
+              <span class="work-award-badge">FWA OF THE DAY</span>
+            </div>
+            <div class="work-image-frame">
+              <picture>
+                <source srcset="assets/images/commission-2.webp" type="image/webp">
+                <img src="assets/images/commission-2.jpg" alt="Nexus Digital Identity & Design System" width="800" height="600" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <div class="work-info-block">
+              <div class="work-client-tag">NEXUS PROTOCOL</div>
+              <h2 class="work-title">Digital Identity &amp; Design System</h2>
+              <div class="work-tags-row">
+                <span class="work-tag">Spatial Canvas</span>
+                <span class="work-tag">Data Architecture</span>
+                <span class="work-tag">Motion System</span>
+              </div>
+            </div>
+          </a>
+
+          <!-- 03 -->
+          <a href="case-study.html?project=volt" class="work-card archive-work-card" data-category="spatial webgl" data-cur="EXPLORE">
+            <div class="work-card-topbar">
+              <span class="work-num-pill">03 // SPATIAL SYNTH</span>
+              <span class="work-award-badge">SITE OF THE MONTH</span>
+            </div>
+            <div class="work-image-frame">
+              <picture>
+                <source srcset="assets/images/commission-3.webp" type="image/webp">
+                <img src="assets/images/commission-3.jpg" alt="Volt Acoustics Synthesizer" width="800" height="600" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <div class="work-info-block">
+              <div class="work-client-tag">VOLT ACOUSTICS</div>
+              <h2 class="work-title">Tactile Sound Experience</h2>
+              <div class="work-tags-row">
+                <span class="work-tag">Web Audio API</span>
+                <span class="work-tag">Shader Dev</span>
+                <span class="work-tag">Hardware UI</span>
+              </div>
+            </div>
+          </a>
+
+          <!-- 04 -->
+          <a href="case-study.html?project=biennale" class="work-card archive-work-card" data-category="spatial webgl" data-cur="EXPLORE">
+            <div class="work-card-topbar">
+              <span class="work-num-pill">04 // EXHIBITION</span>
+              <span class="work-award-badge">DEV OF YEAR</span>
+            </div>
+            <div class="work-image-frame">
+              <picture>
+                <source srcset="assets/images/commission-4.webp" type="image/webp">
+                <img src="assets/images/commission-4.jpg" alt="Biennale Virtual Pavilion" width="800" height="600" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <div class="work-info-block">
+              <div class="work-client-tag">BIENNALE ZÜRICH</div>
+              <h2 class="work-title">Spatial Exhibition Pavilion</h2>
+              <div class="work-tags-row">
+                <span class="work-tag">Immersive Arch</span>
+                <span class="work-tag">Fluid Motion</span>
+                <span class="work-tag">WebGL Core</span>
+              </div>
+            </div>
+          </a>
+
+          <!-- 05 -->
+          <a href="case-study.html?project=lumen" class="work-card archive-work-card" data-category="webgl brand" data-cur="EXPLORE">
+            <div class="work-card-topbar">
+              <span class="work-num-pill">05 // FINTECH CORE</span>
+              <span class="work-award-badge">SITE OF THE DAY</span>
+            </div>
+            <div class="work-image-frame">
+              <picture>
+                <source srcset="assets/images/commission-5.webp" type="image/webp">
+                <img src="assets/images/commission-5.jpg" alt="Lumen Capital Enterprise Liquidity Platform" width="800" height="600" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <div class="work-info-block">
+              <div class="work-client-tag">LUMEN CAPITAL</div>
+              <h2 class="work-title">Enterprise Liquidity Platform</h2>
+              <div class="work-tags-row">
+                <span class="work-tag">High-Frequency UI</span>
+                <span class="work-tag">Data Visual</span>
+                <span class="work-tag">WebGL</span>
+              </div>
+            </div>
+          </a>
+
+          <!-- 06 -->
+          <a href="case-study.html?project=kaizen" class="work-card archive-work-card" data-category="brand spatial" data-cur="EXPLORE">
+            <div class="work-card-topbar">
+              <span class="work-num-pill">06 // METAVERSE</span>
+              <span class="work-award-badge">SPECIAL KUDOS</span>
+            </div>
+            <div class="work-image-frame">
+              <picture>
+                <source srcset="assets/images/commission-6.webp" type="image/webp">
+                <img src="assets/images/commission-6.jpg" alt="Kaizen Motion-Led Commerce Experience" width="800" height="600" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <div class="work-info-block">
+              <div class="work-client-tag">KAIZEN KINETICS</div>
+              <h2 class="work-title">Motion-Led Commerce Experience</h2>
+              <div class="work-tags-row">
+                <span class="work-tag">3D Interactive</span>
+                <span class="work-tag">Kinetic Identity</span>
+                <span class="work-tag">Shader Dev</span>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Bottom CTA Strip -->
+        <div class="works-bottom-callout">
+          <div>
+            <div class="pill-kicker on-dark">READY FOR Q3–Q4 COMMISSIONS</div>
+            <h2 class="works-callout-h2">Want your flagship product engineered to this standard?</h2>
+          </div>
+          <a href="contact.html" class="hero-cta-primary">
+            <span>INITIATE PROJECT BRIEF</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <path d="M7 17L17 7M17 7H7M17 7V17" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer" id="contact" data-bgcolor="#0E1610" data-textcolor="#FFFFFF">
+      <div class="container ft-inner">
+        <div class="footer-cta-box ft-cta">
+          <div class="pill-kicker on-dark">START A CONVERSATION</div>
+          <h2 class="footer-cta-h2 ft-title">
+            <span class="ft-line"><span class="ft-line-in">LET'S BUILD SOMETHING</span></span>
+            <span class="ft-line"><span class="ft-line-in">UNFORGETTABLE <em>TOGETHER</em></span></span>
+          </h2>
+          <div class="ft-btnwrap">
+            <a href="mailto:hello@kromatik.studio" class="footer-email-btn" data-cur="EMAIL">
+              <svg viewBox="0 0 24 24">
+                <path d="M7 17L17 7M17 7H7M17 7V17" />
+              </svg>
+              <span>hello@kromatik.studio</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="ft-grid">
+          <div class="ft-col">
+            <div class="ft-h">STUDIO</div>
+            <a href="about.html">About</a>
+            <a href="index.html#process">Process</a>
+            <a href="index.html#atelier">Atelier</a>
+            <a href="contact.html">Contact</a>
+          </div>
+          <div class="ft-col">
+            <div class="ft-h">WORK</div>
+            <a href="services.html">Services</a>
+            <a href="works.html">Selected Works</a>
+            <a href="case-study.html">Case Studies</a>
+            <a href="index.html#accolades">Awards</a>
+            <a href="journal.html">Journal</a>
+            <a href="ui-kit.html">UI Kit &amp; Tokens</a>
+          </div>
+          <div class="ft-col">
+            <div class="ft-h">SOCIAL</div>
+            <a href="https://instagram.com" target="_blank" rel="noopener">Instagram &#8599;</a>
+            <a href="https://dribbble.com" target="_blank" rel="noopener">Dribbble &#8599;</a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn &#8599;</a>
+            <a href="https://behance.net" target="_blank" rel="noopener">Behance &#8599;</a>
+          </div>
+          <div class="ft-col">
+            <div class="ft-h">OFFICES</div><span>Z&uuml;rich</span><span>Tokyo</span><span>New York</span>
+          </div>
+        </div>
+
+        <div class="ft-wordmark" id="ftWordmark" aria-label="Kromatik">
+          <span class="ft-char-wrap"><span class="ft-char">K</span></span>
+          <span class="ft-char-wrap"><span class="ft-char">R</span></span>
+          <span class="ft-char-wrap"><span class="ft-char">O</span></span>
+          <span class="ft-char-wrap"><span class="ft-char">M</span></span>
+          <span class="ft-char-wrap"><span class="ft-char">A</span></span>
+          <span class="ft-char-wrap"><span class="ft-char">T</span></span>
+          <span class="ft-char-wrap"><span class="ft-char">I</span></span>
+          <span class="ft-char-wrap"><span class="ft-char">K</span></span>
+        </div>
+
+        <div class="footer-bottom-strip">
+          <div class="brand-logo brand-logo-compact">Kromatik<span class="dot">.</span></div>
+          <div>&copy; 2026 Kromatik Studio. All rights reserved.</div>
+          <button class="ft-top" id="ftTop" type="button">BACK TO TOP &#8593;</button>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script src="assets/js/main.js"></script>
+</body>
+
+</html>
